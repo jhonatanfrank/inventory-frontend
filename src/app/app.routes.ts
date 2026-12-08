@@ -1,4 +1,7 @@
 import { Routes } from '@angular/router';
+import { authenticatedGuard } from '../app/views/authentication/login/guards/authenticated.guard';
+import { authGuard } from '../app/views/authentication/login/guards/auth.guard';
+import { permissionGuard } from '../app/views/authentication/login/guards/permission.guard';
 
 export const routes: Routes = [
   {
@@ -9,43 +12,29 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./layout').then(m => m.DefaultLayoutComponent),
+    canActivate: [authGuard],
     data: {
       title: 'Home'
     },
     children: [
       {
         path: 'dashboard',
-        loadChildren: () => import('./views/dashboard/routes').then((m) => m.routes)
+        loadChildren: () => import('./views/dashboard/routes').then((m) => m.routes),
+        canActivate: [permissionGuard],
+        data: { permission: 'dashboard' }
       },
-      {
-        path: 'components',
-        loadChildren: () => import('./views/components/routes').then((m) => m.routes)
-      },
-      {
-        path: 'forms',
-        loadChildren: () => import('./views/forms/routes').then((m) => m.routes)
-      },
-      {
-        path: 'icons',
-        loadChildren: () => import('./views/icons/routes').then((m) => m.routes)
-      },
-      {
-        path: 'widgets',
-        loadChildren: () => import('./views/widgets/routes').then((m) => m.routes)
-      },
-      {
-        path: 'charts',
-        loadChildren: () => import('./views/charts/routes').then((m) => m.routes)
-      }
     ]
   },
   {
-    path: 'authentication',
-    loadChildren: () => import('./views/authentication/routes').then((m) => m.routes)
+    path: 'login',
+    loadComponent: () =>
+      import('./views/authentication/login/login.component').then((m) => m.LoginComponent),
+    canActivate: [authenticatedGuard],
+    data: { title: 'Login Page' }
   },
   {
     path: 'error-pages',
-    loadChildren: () => import('./views/error-pages/routes').then((m) => m.routes)
+    loadChildren: () => import('./views/error-pages/routes').then(m => m.routes)
   },
   { path: '**', redirectTo: 'dashboard' }
 ];

@@ -7,11 +7,12 @@ import { delay, filter, map, tap } from 'rxjs/operators';
 import { ColorModeService } from '@coreui/angular';
 import { IconSetService } from '@coreui/icons-angular';
 import { iconSubset } from './icons/icon-subset';
+import { ToastHostComponent } from './toast-host/toast-host.component';
 
 @Component({
   selector: 'app-root',
-  template: '<router-outlet />',
-  imports: [RouterOutlet]
+  template: '<app-toast-host /><router-outlet />',
+  imports: [RouterOutlet, ToastHostComponent]
 })
 export class AppComponent implements OnInit {
   title = 'CoreUI Angular Admin Template';

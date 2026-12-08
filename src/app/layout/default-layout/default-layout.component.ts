@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { NgScrollbar } from 'ngx-scrollbar';
 import { NgScrollHoverVisibility } from 'ngx-scrollbar/addons';
@@ -17,7 +17,8 @@ import {
 } from '@coreui/angular';
 
 import { DefaultFooterComponent, DefaultHeaderComponent } from './';
-import { navItems } from './_nav';
+import { CustomNavData, navItems } from './_nav';
+import { AuthService } from 'src/app/views/authentication/login/service/auth.service';
 
 function isOverflown(element: HTMLElement) {
   return (
@@ -50,5 +51,27 @@ function isOverflown(element: HTMLElement) {
   ]
 })
 export class DefaultLayoutComponent {
-  public navItems = [...navItems];
+  public navItems: CustomNavData[] = [];
+
+  constructor(
+    private authService: AuthService,
+    private changeDetectorRef: ChangeDetectorRef
+  ) { }
+
+  ngOnInit() {
+    this.authService.getUser().subscribe(user => {
+      this.authService.setUserPermissions(user.permissions);
+      this.navItems = this.filterNavItems(navItems);
+      this.changeDetectorRef.markForCheck();
+    });
+  }
+
+  private filterNavItems(items: CustomNavData[]): CustomNavData[] {
+    return items
+      .filter(item => !item.permission || this.authService.hasPermission(item.permission))
+      .map(item => ({
+        ...item,
+        children: item.children ? this.filterNavItems(item.children) : undefined
+      }));
+  }
 }

@@ -1,0 +1,20 @@
+<c-toaster class="p-3" position="fixed" placement="top-end" style="z-index: 1055;">
+  @if (toastService.notification(); as toast) {
+    <c-toast
+      [autohide]="true"
+      [color]="toast.type === 'success' ? 'success' : 'danger'"
+      [delay]="toast.duration"
+      [fade]="true"
+      [visible]="true"
+      cTextColor="light"
+      (visibleChange)="onVisibilityChange($event)">
+      <c-toast-body>
+        <div class="d-flex align-items-center">
+          <span>{{ toast.message }}</span>
+          <button type="button" class="btn-close btn-close-white ms-auto"
+            aria-label="Close" (click)="toastService.dismiss()"></button>
+        </div>
+      </c-toast-body>
+    </c-toast>
+  }
+</c-toaster>

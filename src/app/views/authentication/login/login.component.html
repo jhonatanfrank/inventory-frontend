@@ -7,63 +7,87 @@
         </div>
         <c-card class="p-4">
           <c-card-body class="d-flex flex-column gap-4">
-            <h2 class="h5 text-center mb-0">Login to your account</h2>
-            <form cForm cRow class="gy-3">
+            <div class="d-flex flex-column align-items-center gap-3">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary p-3">
+                <svg cIcon name="cilLockLocked" width="24" height="24" aria-hidden="true"></svg>
+              </span>
+              <h2 class="h5 text-center mb-0">Inicia sesión en tu cuenta</h2>
+            </div>
+            <form #loginForm="ngForm" (ngSubmit)="login()" cForm cRow class="gy-3 needs-validation"
+              novalidate autocomplete="off">
               <c-col xs="12">
-                <label cLabel for="email">Email address</label>
-                <input autocomplete="email" cFormControl id="email" placeholder="your@email.com" type="email" />
+                <label cLabel class="small" for="email">Correo electrónico</label>
+                <input [(ngModel)]="user" id="email" type="email" class="form-control form-control-sm"
+                  [ngClass]="{ 'is-invalid': emailRef.invalid && emailRef.touched }" name="email" required email
+                  #emailRef="ngModel">
+                <div class="invalid-feedback" *ngIf="emailRef.invalid && emailRef.touched">
+                  El correo electrónico no es válido
+                </div>
               </c-col>
               <c-col xs="12">
-                <div class="d-flex justify-content-between">
-                  <label cLabel for="password">Password</label>
-                  <a routerLink="/authentication/password/reset">I forgot password</a>
+                <div class="d-flex justify-content-between small">
+                  <label cLabel class="small" for="password">Contraseña</label>
+                  <!-- <a routerLink="/authentication/password/reset">Olvidé mi contraseña</a> -->
                 </div>
-                <c-input-group>
-                  <input autocomplete="current-password" cFormControl id="password" placeholder="Your password" type="password" />
+                <c-input-group sizing="sm">
+                  <input [(ngModel)]="password" id="password" [type]="passwordVisible ? 'text' : 'password'" class="form-control form-control-sm"
+                    [ngClass]="{ 'is-invalid': passRef.invalid && passRef.touched }" name="password" required
+                    minlength="1" #passRef="ngModel">
                   <span cInputGroupText>
-                    <button cButton cTooltip="Show password" class="p-0 link-secondary" color="link" type="button">
+                    <button cButton [cTooltip]="passwordVisible ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                      class="p-0 link-secondary" color="link" size="sm" type="button"
+                      (click)="passwordVisible = !passwordVisible">
                       <svg cIcon name="eye" size="sm"></svg>
                     </button>
                   </span>
+                  <div class="invalid-feedback" *ngIf="passRef.invalid && passRef.touched">
+                    La contraseña es obligatoria
+                  </div>
                 </c-input-group>
               </c-col>
+              <!--
               <c-col xs="12">
-                <c-form-check>
+                <c-form-check class="small">
                   <input cFormCheckInput id="rememberMe" type="checkbox" />
-                  <label cFormCheckLabel for="rememberMe">Remember me on this device</label>
+                  <label cFormCheckLabel for="rememberMe">Recordarme en este dispositivo</label>
                 </c-form-check>
               </c-col>
+              -->
               <c-col xs="12">
-                <button cButton class="w-100" color="primary" type="submit">Sign in</button>
+                <button cButton class="w-100" color="primary" size="sm" type="submit">Iniciar sesión</button>
               </c-col>
             </form>
+            <!--
             <div class="position-relative">
               <hr />
-              <div class="position-absolute top-50 start-50 translate-middle bg-body px-2 text-body-tertiary text-uppercase small">
-                or
+              <div
+                class="position-absolute top-50 start-50 translate-middle bg-body px-2 text-body-tertiary text-uppercase small">
+                o
               </div>
             </div>
             <c-row>
               <c-col>
-                <button cButton class="w-100" color="" variant="outline">
+                <button cButton class="w-100" color="" size="sm" variant="outline">
                   <svg cIcon class="me-1" name="google"></svg>
                   Login with Google
                 </button>
               </c-col>
               <c-col>
-                <button cButton class="w-100" color="" variant="outline">
+                <button cButton class="w-100" color="" size="sm" variant="outline">
                   <svg cIcon class="me-1" name="apple"></svg>
-                  Login with Apple
+                  Iniciar sesión con Apple
                 </button>
               </c-col>
             </c-row>
+            -->
           </c-card-body>
         </c-card>
-        <div class="text-center text-body-secondary">
-          Need an account? <a routerLink="/authentication/register">Sign up</a>
+        <!--
+        <div class="text-center text-body-secondary small">
+          ¿No tienes una cuenta? <a routerLink="/authentication/register">Regístrate</a>
         </div>
+        -->
       </div>
     </c-col>
   </c-row>
 </c-container>
-

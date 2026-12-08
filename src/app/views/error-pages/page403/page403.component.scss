@@ -1,0 +1,59 @@
+:host {
+  display: block;
+}
+
+.forbidden-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.status-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--cui-secondary-color);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--cui-primary);
+}
+
+.status-code {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  color: var(--cui-secondary-color);
+  background: var(--cui-tertiary-bg);
+  font-size: 0.75rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.description {
+  max-width: 38rem;
+  line-height: 1.65;
+}
+
+.illustration {
+  min-height: 13rem;
+  display: grid;
+  place-items: center;
+  border-radius: 1rem;
+  color: var(--cui-primary);
+  background: var(--cui-tertiary-bg);
+}
+
+.illustration svg {
+  width: clamp(9rem, 24vw, 12rem);
+  height: auto;
+}

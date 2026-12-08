@@ -17,7 +17,7 @@
 
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import {
   AvatarComponent,
@@ -47,6 +47,9 @@ import {
 } from '@coreui/angular';
 
 import { IconDirective } from '@coreui/icons-angular';
+import { AuthService } from '../../../views/authentication/login/service/auth.service';
+import { ToastService } from '../../../services/toast.service';
+
 
 @Component({
   selector: 'app-default-header',
@@ -80,6 +83,19 @@ import { IconDirective } from '@coreui/icons-angular';
   ]
 })
 export class DefaultHeaderComponent extends HeaderComponent {
+  logout(): void {
+    this.authService.logout().subscribe({
+      next: response => {
+        if (response?.message) {
+          this.toastService.show(response.message, 'success');
+        }
+      },
+      error: error => this.toastService.show(
+        error?.error?.message || error?.error?.error || 'No se pudo confirmar el cierre de sesión.',
+        'error'
+      )
+    });
+  }
 
   readonly #colorModeService = inject(ColorModeService);
   readonly colorMode = this.#colorModeService.colorMode;
@@ -95,7 +111,11 @@ export class DefaultHeaderComponent extends HeaderComponent {
     return this.colorModes.find(mode => mode.name === currentMode)?.icon ?? 'cilSun';
   });
 
-  constructor() {
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    private toastService: ToastService
+  ) {
     super();
   }
 

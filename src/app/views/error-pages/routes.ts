@@ -13,6 +13,13 @@ export const routes: Routes = [
         pathMatch: 'full'
       },
       {
+        path: '403',
+        loadComponent: () => import('./page403/page403.component').then(m => m.Page403Component),
+        data: {
+          title: '403 - Acceso denegado'
+        }
+      },
+      {
         path: '404',
         loadComponent: () => import('./page404/page404.component').then(m => m.Page404Component),
         data: {
