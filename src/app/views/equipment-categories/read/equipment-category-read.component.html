@@ -1,0 +1,142 @@
+<div class="container-fluid mt-4">
+  @if (!isLoading && category) {
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold mb-1">
+        <svg cIcon name="cilTags" class="text-primary me-2" aria-hidden="true"></svg>
+        {{ category.name }}
+      </h3>
+      <small class="text-body-secondary">
+        Detalle completo de la categoría de equipo
+      </small>
+    </div>
+
+    <a class="btn btn-primary btn-sm shadow-sm" routerLink="/equipment-categories/list" queryParamsHandling="preserve">
+      <svg cIcon name="cilChevronLeft" class="me-1" aria-hidden="true"></svg>
+      Volver
+    </a>
+  </div>
+  }
+
+  @if (errorMessage) {
+  <app-error-alert [message]="errorMessage" />
+  }
+
+  @if (isLoading) {
+  <div class="text-center py-5">
+    <app-loading-spinner message="Cargando categoría..." />
+  </div>
+  } @else if (category) {
+  <div class="card border-0 shadow-sm rounded-3 mb-4">
+    <div class="card-header bg-body border-bottom">
+      <ul class="nav nav-underline align-items-center"
+        style="--cui-nav-underline-link-active-color: var(--cui-primary);">
+        <li class="nav-item">
+          <span class="nav-link active">
+            <svg cIcon name="cilNotes" class="me-1" aria-hidden="true"></svg>
+            Información
+          </span>
+        </li>
+        <li class="nav-item ms-auto me-2">
+          <span class="badge ms-2" [class.bg-success]="category.active" [class.text-white]="category.active"
+            [class.bg-secondary]="!category.active"> {{ category.active ? 'Activo' : 'Inactivo' }}
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card-body">
+      <c-accordion class="rounded-2 mb-3"
+        style="--cui-accordion-active-color: var(--cui-body-color); --cui-accordion-active-bg: var(--cui-body-bg); --cui-accordion-btn-active-icon: var(--cui-accordion-btn-icon);">
+        <c-accordion-item #generalItem="cAccordionItem" [visible]="true">
+          <ng-template cTemplateId="accordionHeaderTemplate">
+            <button cAccordionButton class="small py-2 px-3" [collapsed]="!generalItem.visible"
+              (click)="generalItem.toggleItem()">
+              <svg cIcon name="cilTags" class="me-2 text-primary" aria-hidden="true"></svg>
+              Datos generales
+            </button>
+          </ng-template>
+          <ng-template cTemplateId="accordionBodyTemplate">
+            <div class="accordion-body small py-2 px-3">
+              <div class="row g-4">
+                <div class="col-12 col-md-4">
+                  <label class="form-label fw-semibold" for="category-code">Código</label>
+                  <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-light">
+                      <svg cIcon name="cilTags" class="text-primary" aria-hidden="true"></svg>
+                    </span>
+                    <input id="category-code" type="text" class="form-control" [value]="category.code" disabled>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label class="form-label fw-semibold" for="category-name">Nombre</label>
+                  <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-light">
+                      <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
+                    </span>
+                    <input id="category-name" type="text" class="form-control" [value]="category.name" disabled>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label class="form-label fw-semibold" for="category-equipment-count">
+                    Equipos registrados
+                  </label>
+                  <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-light">
+                      <svg cIcon name="cilLayers" class="text-primary" aria-hidden="true"></svg>
+                    </span>
+                    <input id="category-equipment-count" type="number" class="form-control"
+                      [value]="category.equipment_count ?? 0" disabled>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </c-accordion-item>
+      </c-accordion>
+
+      <c-accordion class="rounded-2"
+        style="--cui-accordion-active-color: var(--cui-body-color); --cui-accordion-active-bg: var(--cui-body-bg); --cui-accordion-btn-active-icon: var(--cui-accordion-btn-icon);">
+        <c-accordion-item #traceItem="cAccordionItem" [visible]="true">
+          <ng-template cTemplateId="accordionHeaderTemplate">
+            <button cAccordionButton class="small py-2 px-3" [collapsed]="!traceItem.visible"
+              (click)="traceItem.toggleItem()">
+              <svg cIcon name="cilCalendar" class="me-2 text-primary" aria-hidden="true"></svg>
+              Trazabilidad
+            </button>
+          </ng-template>
+          <ng-template cTemplateId="accordionBodyTemplate">
+            <div class="accordion-body small py-2 px-3">
+              <div class="row g-4">
+                <div class="col-12 col-md-4">
+                  <label class="form-label fw-semibold" for="category-created-at">Creado</label>
+                  <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-light">
+                      <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
+                    </span>
+                    <input id="category-created-at" type="text" class="form-control"
+                      [value]="category.created_at | date: 'dd/MM/yyyy HH:mm'" disabled>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-8">
+                  <label class="form-label fw-semibold" for="category-updated-at">Actualizado</label>
+                  <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-light">
+                      <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
+                    </span>
+                    <input id="category-updated-at" type="text" class="form-control"
+                      [value]="category.updated_at | date: 'dd/MM/yyyy HH:mm'" disabled>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </c-accordion-item>
+      </c-accordion>
+    </div>
+  </div>
+  }
+</div>

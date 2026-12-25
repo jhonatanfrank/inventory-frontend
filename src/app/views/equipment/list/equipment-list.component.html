@@ -1,0 +1,175 @@
+<div class="container-fluid py-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h3 class="fw-bold mb-0">Equipos</h3>
+      <small class="text-body-secondary">
+        @if (pagination && !isLoading) {
+          Total: <strong>{{ pagination.total }}</strong> registros
+        } @else {
+          Equipos registrados en el inventario
+        }
+      </small>
+    </div>
+    @if (canCreateEquipment$ | async) {
+      <a routerLink="/equipment/create" class="btn btn-primary btn-sm fw-medium">
+        + Nuevo equipo
+      </a>
+    }
+  </div>
+
+  @if (errorMessage) {
+    <app-error-alert [message]="errorMessage" />
+  }
+
+  <div class="card border-0 shadow-sm rounded-3">
+    <div class="card-body p-3 p-md-4">
+      @if (isLoading) {
+        <app-loading-spinner message="Cargando equipos..." />
+      } @else if (equipment.length === 0) {
+        <div class="py-5 text-center">
+          <p class="fw-semibold mb-1">No hay equipos registrados</p>
+          <p class="small text-body-secondary mb-3">Registra el primer equipo del inventario.</p>
+          @if (canCreateEquipment$ | async) {
+            <a routerLink="/equipment/create" class="btn btn-outline-primary btn-sm">
+              Crear equipo
+            </a>
+          }
+        </div>
+      } @else {
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0" style="min-width: 1000px; table-layout: fixed;">
+            <thead>
+              <tr class="text-body-secondary small text-uppercase border-bottom">
+                <th scope="col" class="py-2 text-center" style="width: 4%;">#</th>
+                <th scope="col" class="py-2 text-center text-nowrap" style="width: 12%;">Etiqueta</th>
+                <th scope="col" class="py-2 text-center" style="width: 21%;">Equipo</th>
+                <th scope="col" class="py-2 text-center" style="width: 14%;">Categoría</th>
+                <th scope="col" class="py-2 text-center text-nowrap" style="width: 11%;">Estado</th>
+                <th scope="col" class="py-2 text-center text-nowrap" style="width: 11%;">Condición</th>
+                <th scope="col" class="py-2 text-center text-nowrap" style="width: 14%;">Actualizado</th>
+                <th scope="col" class="py-2 text-center" style="width: 13%;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of equipment; track item.id; let i = $index; let last = $last) {
+                <tr>
+                  <td class="py-2 text-center fw-bold small" [class.border-bottom-0]="last">
+                    {{ pagination ? ((pagination.current_page - 1) * pagination.per_page) + i + 1 : i + 1 }}
+                  </td>
+                  <td class="py-2 text-center text-nowrap" [class.border-bottom-0]="last">
+                    <span class="badge bg-light text-dark border fw-semibold font-monospace px-2 py-1">
+                      {{ item.asset_tag }}
+                    </span>
+                  </td>
+                  <td class="py-2 text-center small" [class.border-bottom-0]="last">
+                    <div class="fw-semibold text-truncate" [title]="(item.brand || 'Sin marca') + ' ' + (item.model || '')">
+                      {{ item.brand || 'Sin marca' }} {{ item.model || '' }}
+                    </div>
+                    <small class="text-body-secondary text-truncate d-block"
+                      [title]="item.serial_number || 'Sin número de serie'">
+                      {{ item.serial_number || 'Sin número de serie' }}
+                    </small>
+                  </td>
+                  <td class="py-2 text-center small" [class.border-bottom-0]="last">
+                    <div class="text-truncate" [title]="item.category?.name || 'Categoría no disponible'">
+                      {{ item.category?.name || 'Categoría no disponible' }}
+                    </div>
+                  </td>
+                  <td class="py-2 text-center text-nowrap" [class.border-bottom-0]="last">
+                    <span
+                      class="badge rounded-2 px-2 py-1 text-white"
+                      [class.bg-success]="item.lifecycle_state === 'available'"
+                      [class.bg-warning]="item.lifecycle_state === 'in_maintenance'"
+                      [class.bg-secondary]="item.lifecycle_state === 'retired'"
+                      [class.bg-danger]="item.lifecycle_state === 'lost'"
+                    >
+                      {{ lifecycleLabels[item.lifecycle_state] }}
+                    </span>
+                  </td>
+                  <td class="py-2 text-center small text-nowrap" [class.border-bottom-0]="last">
+                    {{ conditionLabels[item.physical_condition] }}
+                  </td>
+                  <td class="py-2 text-center small text-nowrap" [class.border-bottom-0]="last">
+                    {{ item.updated_at | date: 'short' }}
+                  </td>
+                  <td class="py-2 text-center text-nowrap" [class.border-bottom-0]="last">
+                    <div class="btn-group btn-group-sm flex-nowrap" role="group" [attr.aria-label]="'Acciones para ' + item.asset_tag">
+                      @if (canReadEquipment$ | async) {
+                        <a
+                          [routerLink]="['/equipment', item.id]"
+                          [queryParams]="pagination && pagination.current_page > 1 ? { page: pagination.current_page } : {}"
+                          class="btn btn-outline-secondary px-2 py-1"
+                          [attr.aria-label]="'Ver equipo ' + item.asset_tag"
+                          title="Ver detalle"
+                        >
+                          <svg cIcon name="eye" size="sm" aria-hidden="true"></svg>
+                        </a>
+                      }
+                      @if (canUpdateEquipment$ | async) {
+                        <a
+                          [routerLink]="['/equipment/update', item.id]"
+                          [queryParams]="pagination && pagination.current_page > 1 ? { page: pagination.current_page } : {}"
+                          class="btn btn-outline-primary px-2 py-1"
+                          [attr.aria-label]="'Editar equipo ' + item.asset_tag"
+                          title="Editar equipo"
+                        >
+                          <svg cIcon name="cilPencil" size="sm" aria-hidden="true"></svg>
+                        </a>
+                      }
+                      @if (canDeleteEquipment$ | async) {
+                        <button
+                          type="button"
+                          class="btn btn-outline-danger px-2 py-1"
+                          [attr.aria-label]="'Eliminar equipo ' + item.asset_tag"
+                          title="Eliminar equipo"
+                          [disabled]="isDeletingEquipment"
+                          (click)="openDeleteModal(item)"
+                        >
+                          <svg cIcon name="cilTrash" size="sm" aria-hidden="true"></svg>
+                        </button>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        @if (pagination) {
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-3 mt-2 border-top">
+            <span class="small text-body-secondary">
+              Página <strong>{{ pagination.current_page }}</strong> de <strong>{{ pagination.last_page }}</strong>
+              · {{ pagination.total }} registros
+            </span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Paginación">
+              <button
+                class="btn btn-outline-secondary"
+                type="button"
+                [disabled]="pagination.current_page <= 1 || isLoading"
+                (click)="goToPage(pagination.current_page - 1)"
+              >
+                Anterior
+              </button>
+              <button
+                class="btn btn-outline-secondary"
+                type="button"
+                [disabled]="pagination.current_page >= pagination.last_page || isLoading"
+                (click)="goToPage(pagination.current_page + 1)"
+              >
+                Siguiente
+              </button>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </div>
+
+  <app-equipment-delete
+    [equipment]="equipmentPendingDelete"
+    (deletingChange)="isDeletingEquipment = $event"
+    (deleted)="handleEquipmentDeleted()"
+    (cancelled)="closeDeleteModal()"
+  />
+</div>

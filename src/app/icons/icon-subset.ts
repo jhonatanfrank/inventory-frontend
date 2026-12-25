@@ -96,7 +96,8 @@ import {
   cilUser,
   cilUserFemale,
   cilUserFollow,
-  cilUserUnfollow
+  cilUserUnfollow,
+  cilWarning
 } from '@coreui/icons';
 
 import { apple } from './apple';
@@ -207,6 +208,7 @@ export const iconSubset = {
   cilUserFemale,
   cilUserFollow,
   cilUserUnfollow,
+  cilWarning,
   apple,
   chatgpt,
   eye,
@@ -316,6 +318,7 @@ export enum IconSubset {
   cilUserFemale = 'cilUserFemale',
   cilUserFollow = 'cilUserFollow',
   cilUserUnfollow = 'cilUserUnfollow',
+  cilWarning = 'cilWarning',
   apple = 'apple',
   chatgpt = 'chatgpt',
   eye = 'eye',

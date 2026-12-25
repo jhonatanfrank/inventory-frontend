@@ -69,9 +69,14 @@ export class DefaultLayoutComponent {
   private filterNavItems(items: CustomNavData[]): CustomNavData[] {
     return items
       .filter(item => !item.permission || this.authService.hasPermission(item.permission))
-      .map(item => ({
-        ...item,
-        children: item.children ? this.filterNavItems(item.children) : undefined
-      }));
+      .map(item => {
+        const children = item.children ? this.filterNavItems(item.children) : undefined;
+
+        return {
+          ...item,
+          children
+        };
+      })
+      .filter(item => !item.children || item.children.length > 0);
   }
 }

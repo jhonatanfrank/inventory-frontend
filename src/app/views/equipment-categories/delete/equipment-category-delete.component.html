@@ -1,0 +1,12 @@
+<app-delete-confirmation-modal
+  [visible]="category !== null"
+  title="Confirmar eliminación"
+  itemLabel="la categoría"
+  [itemName]="category?.name ?? ''"
+  [message]="confirmationMessage"
+  confirmLabel="Eliminar"
+  busyLabel="Eliminando..."
+  [isBusy]="isDeletingCategory"
+  (confirmed)="deleteCategory()"
+  (cancelled)="cancelled.emit()"
+/>

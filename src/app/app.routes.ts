@@ -23,6 +23,16 @@ export const routes: Routes = [
         canActivate: [permissionGuard],
         data: { permission: 'dashboard' }
       },
+      {
+        path: 'equipment-categories',
+        loadChildren: () =>
+          import('./views/equipment-categories/routes').then((m) => m.routes),
+      },
+      {
+        path: 'equipment',
+        loadChildren: () =>
+          import('./views/equipment/routes').then((m) => m.routes),
+      },
     ]
   },
   {

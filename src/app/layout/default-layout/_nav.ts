@@ -18,4 +18,40 @@ export const navItems: CustomNavData[] = [
     iconComponent: { name: 'cil-speedometer' },
     permission: 'dashboard',
   },
+  {
+    name: 'Categorías de equipos',
+    iconComponent: { name: 'cil-layers' },
+    children: [
+      {
+        name: 'Lista',
+        url: '/equipment-categories/list',
+        iconComponent: { name: 'cil-list' },
+        permission: 'list_equipment_category',
+      },
+      {
+        name: 'Crear',
+        url: '/equipment-categories/create',
+        iconComponent: { name: 'cil-tags' },
+        permission: 'create_equipment_category',
+      },
+    ],
+  },
+  {
+    name: 'Equipos',
+    iconComponent: { name: 'cil-layers' },
+    children: [
+      {
+        name: 'Lista',
+        url: '/equipment/list',
+        iconComponent: { name: 'cil-list' },
+        permission: 'list_equipment',
+      },
+      {
+        name: 'Crear',
+        url: '/equipment/create',
+        iconComponent: { name: 'cil-tags' },
+        permission: 'create_equipment',
+      },
+    ],
+  },
 ];

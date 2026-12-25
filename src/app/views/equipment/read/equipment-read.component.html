@@ -1,0 +1,247 @@
+<div class="container-fluid mt-4">
+  @if (!isLoading && equipment) {
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h3 class="fw-bold mb-1">
+          <svg cIcon name="cilLayers" class="text-primary me-2" aria-hidden="true"></svg>
+          {{ equipment.asset_tag }}
+        </h3>
+        <small class="text-body-secondary">
+          {{ equipment.brand || 'Sin marca' }} {{ equipment.model || '' }}
+        </small>
+      </div>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary btn-sm" routerLink="/equipment/list" queryParamsHandling="preserve">
+          <svg cIcon name="cilChevronLeft" class="me-1" aria-hidden="true"></svg>
+          Volver
+        </a>
+        @if (canUpdateEquipment$ | async) {
+          <a class="btn btn-primary btn-sm" [routerLink]="['/equipment/update', equipment.id]"
+            queryParamsHandling="preserve">
+            <svg cIcon name="cilPencil" class="me-1" aria-hidden="true"></svg>
+            Editar
+          </a>
+        }
+      </div>
+    </div>
+  }
+
+  @if (errorMessage) {
+    <app-error-alert [message]="errorMessage" />
+  }
+
+  @if (isLoading) {
+    <div class="text-center py-5">
+      <app-loading-spinner message="Cargando equipo..." />
+    </div>
+  } @else if (equipment) {
+    <div class="card border-0 shadow-sm rounded-3 mb-4">
+      <div class="card-header bg-body border-bottom">
+        <ul class="nav nav-underline align-items-center"
+          style="--cui-nav-underline-link-active-color: var(--cui-primary);">
+          <li class="nav-item">
+            <span class="nav-link active">
+              <svg cIcon name="cilNotes" class="me-1" aria-hidden="true"></svg>
+              Información
+            </span>
+          </li>
+          <li class="nav-item ms-auto me-2">
+            <span class="badge rounded-2 px-2 py-1 text-white"
+              [class.bg-success]="equipment.lifecycle_state === 'available'"
+              [class.bg-warning]="equipment.lifecycle_state === 'in_maintenance'"
+              [class.bg-secondary]="equipment.lifecycle_state === 'retired'"
+              [class.bg-danger]="equipment.lifecycle_state === 'lost'"
+            >
+              {{ lifecycleLabels[equipment.lifecycle_state] }}
+            </span>
+          </li>
+        </ul>
+      </div>
+      <div class="card-body p-3 p-md-4">
+        <c-accordion class="rounded-2 mb-3"
+          style="--cui-accordion-active-color: var(--cui-body-color); --cui-accordion-active-bg: var(--cui-body-bg); --cui-accordion-btn-active-icon: var(--cui-accordion-btn-icon);">
+          <c-accordion-item #generalItem="cAccordionItem" [visible]="true">
+            <ng-template cTemplateId="accordionHeaderTemplate">
+              <button cAccordionButton class="small py-2 px-3" [collapsed]="!generalItem.visible"
+                (click)="generalItem.toggleItem()">
+                <svg cIcon name="cilTags" class="me-2 text-primary" aria-hidden="true"></svg>
+                Datos generales
+              </button>
+            </ng-template>
+            <ng-template cTemplateId="accordionBodyTemplate">
+              <div class="accordion-body small py-2 px-3">
+                <div class="row g-4">
+                  <div class="col-12 col-md-4">
+                    <label class="form-label fw-semibold" for="equipment-asset-tag">Etiqueta de inventario</label>
+                    <div class="input-group shadow-sm">
+                      <span class="input-group-text bg-light">
+                        <svg cIcon name="cilTags" class="text-primary" aria-hidden="true"></svg>
+                      </span>
+                      <input id="equipment-asset-tag" class="form-control" [value]="equipment.asset_tag" disabled>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label class="form-label fw-semibold" for="equipment-category">Categoría</label>
+                    <div class="input-group shadow-sm">
+                      <span class="input-group-text bg-light">
+                        <svg cIcon name="cilLayers" class="text-primary" aria-hidden="true"></svg>
+                      </span>
+                      <input id="equipment-category" class="form-control"
+                        [value]="equipment.category?.name || 'No disponible'" disabled>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label class="form-label fw-semibold" for="equipment-serial">Número de serie</label>
+                    <div class="input-group shadow-sm">
+                      <span class="input-group-text bg-light">
+                        <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
+                      </span>
+                      <input id="equipment-serial" class="form-control"
+                        [value]="equipment.serial_number || 'No registrado'" disabled>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label class="form-label fw-semibold" for="equipment-brand">Marca</label>
+                    <div class="input-group shadow-sm">
+                      <span class="input-group-text bg-light">
+                        <svg cIcon name="cilTask" class="text-primary" aria-hidden="true"></svg>
+                      </span>
+                      <input id="equipment-brand" class="form-control"
+                        [value]="equipment.brand || 'No registrada'" disabled>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label class="form-label fw-semibold" for="equipment-model">Modelo</label>
+                    <div class="input-group shadow-sm">
+                      <span class="input-group-text bg-light">
+                        <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
+                      </span>
+                      <input id="equipment-model" class="form-control"
+                        [value]="equipment.model || 'No registrado'" disabled>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label class="form-label fw-semibold" for="equipment-state">Estado</label>
+                    <div class="input-group shadow-sm">
+                      <span class="input-group-text bg-light">
+                        <svg cIcon name="cilTask" class="text-primary" aria-hidden="true"></svg>
+                      </span>
+                      <input id="equipment-state" class="form-control"
+                        [value]="lifecycleLabels[equipment.lifecycle_state]" disabled>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-8">
+                    <label class="form-label fw-semibold" for="equipment-condition">Condición física</label>
+                    <div class="input-group shadow-sm">
+                      <span class="input-group-text bg-light">
+                        <svg cIcon name="cilTask" class="text-primary" aria-hidden="true"></svg>
+                      </span>
+                      <input id="equipment-condition" class="form-control"
+                        [value]="conditionLabels[equipment.physical_condition]" disabled>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label fw-semibold" for="equipment-notes">Observaciones</label>
+                    <textarea id="equipment-notes" class="form-control" rows="3"
+                      [value]="equipment.notes || 'Sin observaciones'" disabled></textarea>
+                  </div>
+                </div>
+              </div>
+            </ng-template>
+          </c-accordion-item>
+        </c-accordion>
+
+        <c-accordion class="rounded-2 mb-3"
+          style="--cui-accordion-active-color: var(--cui-body-color); --cui-accordion-active-bg: var(--cui-body-bg); --cui-accordion-btn-active-icon: var(--cui-accordion-btn-icon);">
+          <c-accordion-item #purchaseItem="cAccordionItem" [visible]="true">
+            <ng-template cTemplateId="accordionHeaderTemplate">
+              <button cAccordionButton class="small py-2 px-3" [collapsed]="!purchaseItem.visible"
+                (click)="purchaseItem.toggleItem()">
+                <svg cIcon name="cilCalendar" class="me-2 text-primary" aria-hidden="true"></svg>
+                Compra y garantía
+              </button>
+            </ng-template>
+            <ng-template cTemplateId="accordionBodyTemplate">
+              <div class="accordion-body small py-2 px-3">
+                <div class="row g-4">
+                  <div class="col-12 col-md-4">
+                    <label class="form-label fw-semibold" for="equipment-purchase-date">Fecha de compra</label>
+                    <div class="input-group shadow-sm">
+                      <span class="input-group-text bg-light">
+                        <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
+                      </span>
+                      <input id="equipment-purchase-date" class="form-control"
+                        [value]="equipment.purchase_date ? (equipment.purchase_date | date: 'dd/MM/yyyy') : 'No registrada'"
+                        disabled>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label class="form-label fw-semibold" for="equipment-purchase-cost">Costo de compra</label>
+                    <div class="input-group shadow-sm">
+                      <span class="input-group-text bg-light">
+                        <svg cIcon name="cilDollar" class="text-primary" aria-hidden="true"></svg>
+                      </span>
+                      <input id="equipment-purchase-cost" class="form-control"
+                        [value]="equipment.purchase_cost !== null ? (equipment.purchase_cost | number: '1.2-2') : 'No registrado'"
+                        disabled>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label class="form-label fw-semibold" for="equipment-warranty">Vigencia de garantía</label>
+                    <div class="input-group shadow-sm">
+                      <span class="input-group-text bg-light">
+                        <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
+                      </span>
+                      <input id="equipment-warranty" class="form-control"
+                        [value]="equipment.warranty_until ? (equipment.warranty_until | date: 'dd/MM/yyyy') : 'No registrada'"
+                        disabled>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-template>
+          </c-accordion-item>
+        </c-accordion>
+
+        <c-accordion class="rounded-2"
+          style="--cui-accordion-active-color: var(--cui-body-color); --cui-accordion-active-bg: var(--cui-body-bg); --cui-accordion-btn-active-icon: var(--cui-accordion-btn-icon);">
+          <c-accordion-item #traceItem="cAccordionItem" [visible]="true">
+            <ng-template cTemplateId="accordionHeaderTemplate">
+              <button cAccordionButton class="small py-2 px-3" [collapsed]="!traceItem.visible"
+                (click)="traceItem.toggleItem()">
+                <svg cIcon name="cilCalendar" class="me-2 text-primary" aria-hidden="true"></svg>
+                Trazabilidad
+              </button>
+            </ng-template>
+            <ng-template cTemplateId="accordionBodyTemplate">
+              <div class="accordion-body small py-2 px-3">
+                <div class="row g-4">
+                  <div class="col-12 col-md-4">
+                    <label class="form-label fw-semibold" for="equipment-created-at">Creado</label>
+                    <div class="input-group shadow-sm">
+                      <span class="input-group-text bg-light">
+                        <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
+                      </span>
+                      <input id="equipment-created-at" class="form-control"
+                        [value]="equipment.created_at | date: 'dd/MM/yyyy HH:mm'" disabled>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-8">
+                    <label class="form-label fw-semibold" for="equipment-updated-at">Actualizado</label>
+                    <div class="input-group shadow-sm">
+                      <span class="input-group-text bg-light">
+                        <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
+                      </span>
+                      <input id="equipment-updated-at" class="form-control"
+                        [value]="equipment.updated_at | date: 'dd/MM/yyyy HH:mm'" disabled>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-template>
+          </c-accordion-item>
+        </c-accordion>
+      </div>
+    </div>
+  }
+</div>

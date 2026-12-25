@@ -1,0 +1,26 @@
+<c-modal [visible]="visible" [backdrop]="isBusy ? 'static' : true" [keyboard]="!isBusy" alignment="center"
+  [ariaModal]="true" (visibleChange)="handleVisibilityChange($event)">
+  <c-modal-header class="bg-danger text-white py-2">
+    <h5 cModalTitle class="mb-0 fs-6">{{ title }}</h5>
+  </c-modal-header>
+  <c-modal-body class="text-center py-4">
+    <svg cIcon name="cilWarning" aria-hidden="true" class="text-danger mb-3"
+      style="width: 3rem; height: 3rem;"></svg>
+    <p class="mb-2">
+      ¿Seguro que deseas {{ actionVerb }} {{ itemLabel }}
+      <strong>{{ itemName }}</strong>?
+    </p>
+    <p class="text-body-secondary mb-0">{{ message }}</p>
+  </c-modal-body>
+  <c-modal-footer class="py-1">
+    <button type="button" class="btn btn-light btn-sm" [disabled]="isBusy" (click)="cancel()">Cancelar</button>
+    <button type="button" class="btn btn-danger btn-sm text-white" [disabled]="isBusy" (click)="confirm()">
+      @if (isBusy) {
+      {{ busyLabel }}
+      } @else {
+      <svg cIcon name="cilTrash" size="sm" aria-hidden="true" class="me-1"></svg>
+      {{ confirmLabel }}
+      }
+    </button>
+  </c-modal-footer>
+</c-modal>

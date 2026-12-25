@@ -1,0 +1,12 @@
+<app-delete-confirmation-modal
+  [visible]="equipment !== null"
+  title="Confirmar eliminación"
+  itemLabel="el equipo"
+  [itemName]="equipment?.asset_tag ?? ''"
+  [message]="confirmationMessage"
+  confirmLabel="Eliminar"
+  busyLabel="Eliminando..."
+  [isBusy]="isDeleting"
+  (confirmed)="deleteEquipment()"
+  (cancelled)="cancelled.emit()"
+/>
