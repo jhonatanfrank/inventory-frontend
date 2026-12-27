@@ -11,24 +11,23 @@ export interface EquipmentCategory {
 }
 
 export interface EquipmentCategoryCreateRequest {
-  code: string;
   name: string;
   active?: boolean;
 }
 
 export interface EquipmentCategoryUpdateRequest {
-  code?: string;
   name?: string;
   active?: boolean;
 }
 
 export interface EquipmentCategoryListResponse {
   success: boolean;
+  message: string;
   data: PaginatedData<EquipmentCategory>;
 }
 
 export interface EquipmentCategoryResponse {
   success: boolean;
-  message?: string;
+  message: string;
   data: EquipmentCategory;
 }

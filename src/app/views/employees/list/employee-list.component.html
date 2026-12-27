@@ -1,0 +1,152 @@
+<div class="container-fluid py-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h3 class="fw-bold mb-0">Empleados</h3>
+      <small class="text-body-secondary">
+        @if (pagination && !isLoading) {
+          Total: <strong>{{ pagination.total }}</strong> registros activos
+        } @else {
+          Gestión de datos de los empleados
+        }
+      </small>
+    </div>
+    @if (canCreateEmployees$ | async) {
+      <a routerLink="/employees/create" class="btn btn-primary btn-sm fw-medium">
+        + Nuevo empleado
+      </a>
+    }
+  </div>
+
+  @if (errorMessage) {
+    <app-error-alert [message]="errorMessage" />
+  }
+
+  <div class="card border-0 shadow-sm rounded-3">
+    <div class="card-body p-3 p-md-4">
+      @if (isLoading) {
+        <app-loading-spinner message="Cargando empleados..." />
+      } @else if (employees.length === 0) {
+        <div class="py-5 text-center">
+          <p class="fw-semibold mb-1">No hay empleados activos</p>
+          <p class="small text-body-secondary mb-3">Registra un empleado para comenzar.</p>
+          @if (canCreateEmployees$ | async) {
+            <a routerLink="/employees/create" class="btn btn-outline-primary btn-sm">
+              Crear empleado
+            </a>
+          }
+        </div>
+      } @else {
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr class="text-body-secondary small text-uppercase border-bottom">
+                <th scope="col" class="py-2">#</th>
+                <th scope="col" class="py-2">Empleado</th>
+                <th scope="col" class="py-2">Correo</th>
+                <th scope="col" class="py-2 text-center">Registro</th>
+                <th scope="col" class="py-2 text-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (employee of employees; track employee.id; let i = $index; let last = $last) {
+                <tr>
+                  <td class="py-2 small" [class.border-bottom-0]="last">
+                    {{ pagination ? ((pagination.current_page - 1) * pagination.per_page) + i + 1 : i + 1 }}
+                  </td>
+                  <td class="py-2" [class.border-bottom-0]="last">
+                    <div class="fw-semibold">{{ employee.name }}</div>
+                    <small class="text-body-secondary">{{ employee.employee_number || 'Sin código' }}</small>
+                  </td>
+                  <td class="py-2 small" [class.border-bottom-0]="last">
+                    {{ employee.email || 'Sin correo' }}
+                  </td>
+                  <td class="py-2 text-center small text-nowrap" [class.border-bottom-0]="last">
+                    {{ employee.created_at | date: 'shortDate' }}
+                  </td>
+                  <td class="py-2 text-center text-nowrap" [class.border-bottom-0]="last">
+                    <div class="btn-group btn-group-sm" role="group" [attr.aria-label]="'Acciones para ' + employee.name">
+                      @if (canReadEmployees$ | async) {
+                        <a
+                          [routerLink]="['/employees', employee.id]"
+                          [queryParams]="pagination && pagination.current_page > 1 ? { page: pagination.current_page } : {}"
+                          class="btn btn-outline-secondary px-2 py-1"
+                          [attr.aria-label]="'Ver empleado ' + employee.name"
+                          title="Ver empleado"
+                        >
+                          <svg cIcon name="eye" size="sm" aria-hidden="true"></svg>
+                        </a>
+                      }
+                      @if (canUpdateEmployees$ | async) {
+                        <a
+                          [routerLink]="['/employees/update', employee.id]"
+                          class="btn btn-outline-primary px-2 py-1"
+                          [attr.aria-label]="'Editar empleado ' + employee.name"
+                          title="Editar empleado"
+                        >
+                          <svg cIcon name="cilPencil" size="sm" aria-hidden="true"></svg>
+                        </a>
+                      }
+                      @if (canDeactivateEmployees$ | async) {
+                        <button
+                          type="button"
+                          class="btn btn-outline-danger px-2 py-1"
+                          [disabled]="isDeactivating"
+                          [attr.aria-label]="'Desactivar empleado ' + employee.name"
+                          title="Desactivar empleado"
+                          (click)="openDeactivationModal(employee)"
+                        >
+                          <svg cIcon name="cilTrash" size="sm" aria-hidden="true"></svg>
+                        </button>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        @if (pagination) {
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-3 mt-2 border-top">
+            <span class="small text-body-secondary">
+              Página <strong>{{ pagination.current_page }}</strong> de <strong>{{ pagination.last_page }}</strong>
+              · {{ pagination.total }} registros
+            </span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Paginación">
+              <button
+                class="btn btn-outline-secondary"
+                type="button"
+                [disabled]="pagination.current_page <= 1 || isLoading"
+                (click)="goToPage(pagination.current_page - 1)"
+              >
+                Anterior
+              </button>
+              <button
+                class="btn btn-outline-secondary"
+                type="button"
+                [disabled]="pagination.current_page >= pagination.last_page || isLoading"
+                (click)="goToPage(pagination.current_page + 1)"
+              >
+                Siguiente
+              </button>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </div>
+
+  <app-delete-confirmation-modal
+    [visible]="employeePendingDeactivation !== null"
+    title="Desactivar empleado"
+    actionVerb="desactivar"
+    itemLabel="al empleado"
+    [itemName]="employeePendingDeactivation?.name ?? ''"
+    message="El empleado dejará de aparecer en la lista de empleados activos."
+    confirmLabel="Desactivar"
+    busyLabel="Desactivando..."
+    [isBusy]="isDeactivating"
+    (confirmed)="deactivateEmployee()"
+    (cancelled)="closeDeactivationModal()"
+  />
+</div>

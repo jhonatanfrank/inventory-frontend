@@ -65,35 +65,18 @@
               <div class="accordion-body small py-2 px-3">
                 <div class="row g-4">
                   <div class="col-12 col-md-4">
-                    <label class="form-label fw-semibold" for="category-code">Código</label>
+                    <label class="form-label fw-semibold" for="category-code">Código generado</label>
                     <div class="input-group shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilTags" class="text-primary" aria-hidden="true"></svg>
                       </span>
                       <input
                         id="category-code"
-                        type="text"
                         class="form-control"
-                        formControlName="code"
-                        placeholder="Ingrese el código"
-                        autocomplete="off"
-                        [class.is-invalid]="categoryForm.controls.code.invalid && categoryForm.controls.code.touched"
-                        [attr.aria-describedby]="categoryForm.controls.code.invalid && categoryForm.controls.code.touched ? 'category-code-error' : null"
-                      >
+                        [value]="category.code"
+                        disabled>
                     </div>
-                    @if (categoryForm.controls.code.touched && categoryForm.controls.code.hasError('required')) {
-                      <div id="category-code-error" class="invalid-feedback d-block">
-                        El código es obligatorio.
-                      </div>
-                    } @else if (categoryForm.controls.code.touched && categoryForm.controls.code.hasError('pattern')) {
-                      <div id="category-code-error" class="invalid-feedback d-block">
-                        Usa solo letras, números, guiones y guiones bajos.
-                      </div>
-                    } @else if (categoryForm.controls.code.touched && categoryForm.controls.code.hasError('maxlength')) {
-                      <div id="category-code-error" class="invalid-feedback d-block">
-                        El código no puede superar los 100 caracteres.
-                      </div>
-                    }
+                    <div class="form-text">El código no cambia al editar el nombre.</div>
                   </div>
 
                   <div class="col-12 col-md-4">

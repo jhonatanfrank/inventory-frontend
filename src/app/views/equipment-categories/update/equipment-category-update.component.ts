@@ -32,14 +32,6 @@ import { EquipmentCategory } from '../../../models/equipment-category';
 })
 export class EquipmentCategoryUpdateComponent implements OnInit {
   readonly categoryForm = new FormGroup({
-    code: new FormControl('', {
-      nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.pattern(/^[a-zA-Z0-9_-]+$/),
-        Validators.maxLength(100),
-      ],
-    }),
     name: new FormControl('', {
       nonNullable: true,
       validators: [
@@ -80,7 +72,6 @@ export class EquipmentCategoryUpdateComponent implements OnInit {
       next: (response) => {
         this.category = response.data;
         this.categoryForm.setValue({
-          code: response.data.code,
           name: response.data.name,
           active: response.data.active,
         });
@@ -107,14 +98,13 @@ export class EquipmentCategoryUpdateComponent implements OnInit {
       return;
     }
 
-    const { code, name, active } = this.categoryForm.getRawValue();
+    const { name, active } = this.categoryForm.getRawValue();
     if (active === null) {
       return;
     }
 
     this.isSubmitting = true;
     this.categoryService.update(this.categoryId, {
-      code: code.trim(),
       name: name.trim(),
       active,
     }).subscribe({

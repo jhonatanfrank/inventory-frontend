@@ -54,39 +54,7 @@
             <ng-template cTemplateId="accordionBodyTemplate">
               <div class="accordion-body small py-2 px-3">
                 <div class="row g-4">
-                  <div class="col-12 col-md-4">
-                    <label class="form-label fw-semibold" for="category-code">Código</label>
-                    <div class="input-group shadow-sm">
-                      <span class="input-group-text bg-light">
-                        <svg cIcon name="cilTags" class="text-primary" aria-hidden="true"></svg>
-                      </span>
-                      <input
-                        id="category-code"
-                        type="text"
-                        class="form-control"
-                        formControlName="code"
-                        placeholder="Ingrese el código"
-                        autocomplete="off"
-                        [class.is-invalid]="categoryForm.controls.code.invalid && categoryForm.controls.code.touched"
-                        [attr.aria-describedby]="categoryForm.controls.code.invalid && categoryForm.controls.code.touched ? 'category-code-error' : null"
-                      >
-                    </div>
-                    @if (categoryForm.controls.code.touched && categoryForm.controls.code.hasError('required')) {
-                      <div id="category-code-error" class="invalid-feedback d-block">
-                        El código es obligatorio.
-                      </div>
-                    } @else if (categoryForm.controls.code.touched && categoryForm.controls.code.hasError('pattern')) {
-                      <div id="category-code-error" class="invalid-feedback d-block">
-                        Usa solo letras, números, guiones y guiones bajos.
-                      </div>
-                    } @else if (categoryForm.controls.code.touched && categoryForm.controls.code.hasError('maxlength')) {
-                      <div id="category-code-error" class="invalid-feedback d-block">
-                        El código no puede superar los 100 caracteres.
-                      </div>
-                    }
-                  </div>
-
-                  <div class="col-12 col-md-4">
+                  <div class="col-12 col-md-6">
                     <label class="form-label fw-semibold" for="category-name">Nombre</label>
                     <div class="input-group shadow-sm">
                       <span class="input-group-text bg-light">
@@ -102,6 +70,7 @@
                         [attr.aria-describedby]="categoryForm.controls.name.invalid && categoryForm.controls.name.touched ? 'category-name-error' : null"
                       >
                     </div>
+                    <div class="form-text">Se genera automáticamente, por ejemplo: LAP-001.</div>
                     @if (categoryForm.controls.name.touched && categoryForm.controls.name.hasError('required')) {
                       <div id="category-name-error" class="invalid-feedback d-block">
                         El nombre es obligatorio.
@@ -117,7 +86,7 @@
                     }
                   </div>
 
-                  <div class="col-12 col-md-4">
+                  <div class="col-12 col-md-6">
                     <label class="form-label fw-semibold" for="category-active">Estado</label>
                     <div class="input-group shadow-sm">
                       <span class="input-group-text bg-light">

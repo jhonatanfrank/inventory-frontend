@@ -33,6 +33,11 @@ export const routes: Routes = [
         loadChildren: () =>
           import('./views/equipment/routes').then((m) => m.routes),
       },
+      {
+        path: 'employees',
+        loadChildren: () =>
+          import('./views/employees/routes').then((m) => m.routes),
+      },
     ]
   },
   {

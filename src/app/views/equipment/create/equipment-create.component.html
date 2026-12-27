@@ -56,19 +56,6 @@
               <div class="accordion-body small py-2 px-3">
                 <div class="row g-3">
                   <div class="col-12 col-md-4">
-                    <label class="form-label fw-semibold" for="equipment-asset-tag">Etiqueta de inventario</label>
-                    <input id="equipment-asset-tag" class="form-control" formControlName="asset_tag"
-                      placeholder="Ej. LAP-001" autocomplete="off"
-                      [class.is-invalid]="equipmentForm.controls.asset_tag.invalid && equipmentForm.controls.asset_tag.touched">
-                    @if (equipmentForm.controls.asset_tag.touched && equipmentForm.controls.asset_tag.hasError('required')) {
-                      <div class="invalid-feedback">La etiqueta es obligatoria.</div>
-                    } @else if (equipmentForm.controls.asset_tag.touched && equipmentForm.controls.asset_tag.hasError('pattern')) {
-                      <div class="invalid-feedback">La etiqueta no puede contener solo espacios.</div>
-                    } @else if (equipmentForm.controls.asset_tag.touched && equipmentForm.controls.asset_tag.hasError('maxlength')) {
-                      <div class="invalid-feedback">La etiqueta no puede superar 255 caracteres.</div>
-                    }
-                  </div>
-                  <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="equipment-category">Categoría</label>
                     <select id="equipment-category" class="form-select" formControlName="category_id"
                       [class.is-invalid]="equipmentForm.controls.category_id.invalid && equipmentForm.controls.category_id.touched">
@@ -76,9 +63,12 @@
                         {{ isLoadingCategories ? 'Cargando categorías...' : 'Selecciona una categoría' }}
                       </option>
                       @for (category of categories; track category.id) {
-                        <option [ngValue]="category.id">{{ category.name }}</option>
+                        <option [ngValue]="category.id">{{ category.name }} ({{ category.code }})</option>
                       }
                     </select>
+                    <div class="form-text">
+                      La etiqueta se generará automáticamente usando el código de esta categoría.
+                    </div>
                     @if (equipmentForm.controls.category_id.touched && equipmentForm.controls.category_id.hasError('required')) {
                       <div class="invalid-feedback">Selecciona una categoría activa.</div>
                     }

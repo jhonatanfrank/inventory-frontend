@@ -55,16 +55,10 @@
                           <span class="input-group-text bg-light">
                             <svg cIcon name="cilTags" class="text-primary" aria-hidden="true"></svg>
                           </span>
-                          <input id="equipment-asset-tag" class="form-control" formControlName="asset_tag"
-                            [class.is-invalid]="equipmentForm.controls.asset_tag.invalid && equipmentForm.controls.asset_tag.touched">
+                          <input id="equipment-asset-tag" class="form-control"
+                            [value]="equipment.asset_tag" disabled>
                         </div>
-                        @if (equipmentForm.controls.asset_tag.touched && equipmentForm.controls.asset_tag.hasError('required')) {
-                          <div class="invalid-feedback">La etiqueta es obligatoria.</div>
-                        } @else if (equipmentForm.controls.asset_tag.touched && equipmentForm.controls.asset_tag.hasError('pattern')) {
-                          <div class="invalid-feedback">La etiqueta no puede contener solo espacios.</div>
-                        } @else if (equipmentForm.controls.asset_tag.touched && equipmentForm.controls.asset_tag.hasError('maxlength')) {
-                          <div class="invalid-feedback">La etiqueta no puede superar 255 caracteres.</div>
-                        }
+                        <div class="form-text">La etiqueta no cambia al editar el equipo.</div>
                       </div>
                       <div class="col-12 col-md-4">
                         <label class="form-label fw-semibold" for="equipment-category">Categoría</label>

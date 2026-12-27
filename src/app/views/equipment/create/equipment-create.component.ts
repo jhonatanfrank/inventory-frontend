@@ -37,10 +37,6 @@ import { getHttpErrorMessage } from '../../../shared/utils/http-error-message';
 })
 export class EquipmentCreateComponent implements OnInit {
   readonly equipmentForm = new FormGroup({
-    asset_tag: new FormControl('', {
-      nonNullable: true,
-      validators: [Validators.required, Validators.pattern(/\S/), Validators.maxLength(255)],
-    }),
     category_id: new FormControl<number | null>(null, Validators.required),
     serial_number: new FormControl('', Validators.maxLength(255)),
     brand: new FormControl('', Validators.maxLength(255)),
@@ -119,7 +115,6 @@ export class EquipmentCreateComponent implements OnInit {
     }
 
     const request: EquipmentCreateRequest = {
-      asset_tag: formValue.asset_tag.trim(),
       category_id: formValue.category_id,
       serial_number: this.nullIfBlank(formValue.serial_number),
       brand: this.nullIfBlank(formValue.brand),
@@ -157,7 +152,6 @@ export class EquipmentCreateComponent implements OnInit {
 
   clearForm(): void {
     this.equipmentForm.reset({
-      asset_tag: '',
       category_id: null,
       serial_number: '',
       brand: '',

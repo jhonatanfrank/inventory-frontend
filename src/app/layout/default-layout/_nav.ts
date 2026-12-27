@@ -54,4 +54,22 @@ export const navItems: CustomNavData[] = [
       },
     ],
   },
+  {
+    name: 'Empleados',
+    iconComponent: { name: 'cil-user' },
+    children: [
+      {
+        name: 'Lista',
+        url: '/employees/list',
+        iconComponent: { name: 'cil-list' },
+        permission: 'list_employee',
+      },
+      {
+        name: 'Crear',
+        url: '/employees/create',
+        iconComponent: { name: 'cil-tags' },
+        permission: 'create_employee',
+      },
+    ],
+  },
 ];

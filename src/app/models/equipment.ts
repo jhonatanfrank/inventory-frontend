@@ -33,7 +33,6 @@ export interface Equipment {
 }
 
 export interface EquipmentCreateRequest {
-  asset_tag: string;
   category_id: number;
   serial_number?: string | null;
   brand?: string | null;
@@ -50,11 +49,12 @@ export type EquipmentUpdateRequest = Partial<EquipmentCreateRequest>;
 
 export interface EquipmentListResponse {
   success: boolean;
+  message: string;
   data: PaginatedData<Equipment>;
 }
 
 export interface EquipmentResponse {
   success: boolean;
-  message?: string;
+  message: string;
   data: Equipment;
 }

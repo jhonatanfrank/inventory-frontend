@@ -24,8 +24,8 @@ export class EquipmentService {
     });
   }
 
-  categories(): Observable<{ success: boolean; data: EquipmentCategory[] }> {
-    return this.http.get<{ success: boolean; data: EquipmentCategory[] }>(
+  categories(): Observable<{ success: boolean; message: string; data: EquipmentCategory[] }> {
+    return this.http.get<{ success: boolean; message: string; data: EquipmentCategory[] }>(
       `${this.apiUrl}/categories`,
       { headers: this.getHeaders() },
     );

@@ -27,14 +27,6 @@ import { getHttpErrorMessage } from '../../../shared/utils/http-error-message';
 })
 export class EquipmentCategoryCreateComponent {
   readonly categoryForm = new FormGroup({
-    code: new FormControl('', {
-      nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.pattern(/^[a-zA-Z0-9_-]+$/),
-        Validators.maxLength(100),
-      ],
-    }),
     name: new FormControl('', {
       nonNullable: true,
       validators: [
@@ -64,7 +56,7 @@ export class EquipmentCategoryCreateComponent {
       return;
     }
 
-    const { code, name, active } = this.categoryForm.getRawValue();
+    const { name, active } = this.categoryForm.getRawValue();
 
     if (active === null) {
       return;
@@ -72,7 +64,6 @@ export class EquipmentCategoryCreateComponent {
 
     this.isSubmitting = true;
     this.categoryService.create({
-      code: code.trim(),
       name: name.trim(),
       active,
     }).subscribe({
@@ -99,7 +90,6 @@ export class EquipmentCategoryCreateComponent {
 
   clearForm(): void {
     this.categoryForm.reset({
-      code: '',
       name: '',
       active: null,
     });
