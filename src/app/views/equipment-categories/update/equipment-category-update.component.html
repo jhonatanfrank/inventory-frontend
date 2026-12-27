@@ -66,13 +66,13 @@
                 <div class="row g-4">
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="category-code">Código generado</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilTags" class="text-primary" aria-hidden="true"></svg>
                       </span>
                       <input
                         id="category-code"
-                        class="form-control"
+                        class="form-control form-control-sm"
                         [value]="category.code"
                         disabled>
                     </div>
@@ -81,14 +81,14 @@
 
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="category-name">Nombre</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
                       </span>
                       <input
                         id="category-name"
                         type="text"
-                        class="form-control"
+                        class="form-control form-control-sm"
                         formControlName="name"
                         placeholder="Ingrese el nombre"
                         [class.is-invalid]="categoryForm.controls.name.invalid && categoryForm.controls.name.touched"
@@ -112,13 +112,13 @@
 
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="category-active">Estado</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilTask" class="text-primary" aria-hidden="true"></svg>
                       </span>
                       <select
                         id="category-active"
-                        class="form-select"
+                        class="form-select form-select-sm"
                         formControlName="active"
                         [class.is-invalid]="categoryForm.controls.active.invalid && categoryForm.controls.active.touched"
                         [attr.aria-describedby]="categoryForm.controls.active.invalid && categoryForm.controls.active.touched ? 'category-active-error' : null"

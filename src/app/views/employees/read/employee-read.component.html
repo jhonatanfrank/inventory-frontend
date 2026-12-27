@@ -61,32 +61,36 @@
                 <div class="row g-4">
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="employee-name">Nombre completo</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilUser" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="employee-name" class="form-control" [value]="employee.name" disabled>
+                      <input id="employee-name" class="form-control form-control-sm" [value]="employee.name" disabled>
                     </div>
                   </div>
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="employee-number">Código de empleado</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilTags" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="employee-number" class="form-control"
+                      <input id="employee-number" class="form-control form-control-sm"
                         [value]="employee.employee_number || 'No registrado'" disabled>
                     </div>
                   </div>
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="employee-email">Correo electrónico</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="employee-email" class="form-control"
+                      <input id="employee-email" class="form-control form-control-sm"
                         [value]="employee.email || 'No registrado'" disabled>
                     </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-semibold" for="employee-dni">DNI</label>
+                    <input id="employee-dni" class="form-control form-control-sm" [value]="employee.dni || 'No registrado'" disabled>
                   </div>
                 </div>
               </div>
@@ -109,21 +113,21 @@
                 <div class="row g-4">
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="employee-created-at">Creado</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="employee-created-at" class="form-control"
+                      <input id="employee-created-at" class="form-control form-control-sm"
                         [value]="employee.created_at | date: 'dd/MM/yyyy HH:mm'" disabled>
                     </div>
                   </div>
                   <div class="col-12 col-md-8">
                     <label class="form-label fw-semibold" for="employee-updated-at">Actualizado</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="employee-updated-at" class="form-control"
+                      <input id="employee-updated-at" class="form-control form-control-sm"
                         [value]="employee.updated_at | date: 'dd/MM/yyyy HH:mm'" disabled>
                     </div>
                   </div>

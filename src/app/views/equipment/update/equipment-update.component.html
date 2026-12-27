@@ -51,22 +51,22 @@
                     <div class="row g-3">
                       <div class="col-12 col-md-4">
                         <label class="form-label fw-semibold" for="equipment-asset-tag">Etiqueta de inventario</label>
-                        <div class="input-group shadow-sm">
+                        <div class="input-group input-group-sm shadow-sm">
                           <span class="input-group-text bg-light">
                             <svg cIcon name="cilTags" class="text-primary" aria-hidden="true"></svg>
                           </span>
-                          <input id="equipment-asset-tag" class="form-control"
+                          <input id="equipment-asset-tag" class="form-control form-control-sm"
                             [value]="equipment.asset_tag" disabled>
                         </div>
                         <div class="form-text">La etiqueta no cambia al editar el equipo.</div>
                       </div>
                       <div class="col-12 col-md-4">
                         <label class="form-label fw-semibold" for="equipment-category">Categoría</label>
-                        <div class="input-group shadow-sm">
+                        <div class="input-group input-group-sm shadow-sm">
                           <span class="input-group-text bg-light">
                             <svg cIcon name="cilLayers" class="text-primary" aria-hidden="true"></svg>
                           </span>
-                          <select id="equipment-category" class="form-select" formControlName="category_id"
+                          <select id="equipment-category" class="form-select form-select-sm" formControlName="category_id"
                             [class.is-invalid]="equipmentForm.controls.category_id.invalid && equipmentForm.controls.category_id.touched">
                             <option [ngValue]="null" disabled>Selecciona una categoría</option>
                             @for (category of categories; track category.id) {
@@ -82,11 +82,11 @@
                       </div>
                       <div class="col-12 col-md-4">
                         <label class="form-label fw-semibold" for="equipment-serial">Número de serie</label>
-                        <div class="input-group shadow-sm">
+                        <div class="input-group input-group-sm shadow-sm">
                           <span class="input-group-text bg-light">
                             <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
                           </span>
-                          <input id="equipment-serial" class="form-control" formControlName="serial_number">
+                          <input id="equipment-serial" class="form-control form-control-sm" formControlName="serial_number">
                         </div>
                         @if (equipmentForm.controls.serial_number.hasError('maxlength')) {
                           <div class="invalid-feedback d-block">El número de serie no puede superar 255 caracteres.</div>
@@ -94,11 +94,11 @@
                       </div>
                       <div class="col-12 col-md-4">
                         <label class="form-label fw-semibold" for="equipment-brand">Marca</label>
-                        <div class="input-group shadow-sm">
+                        <div class="input-group input-group-sm shadow-sm">
                           <span class="input-group-text bg-light">
                             <svg cIcon name="cilTask" class="text-primary" aria-hidden="true"></svg>
                           </span>
-                          <input id="equipment-brand" class="form-control" formControlName="brand">
+                          <input id="equipment-brand" class="form-control form-control-sm" formControlName="brand">
                         </div>
                         @if (equipmentForm.controls.brand.hasError('maxlength')) {
                           <div class="invalid-feedback d-block">La marca no puede superar 255 caracteres.</div>
@@ -106,11 +106,11 @@
                       </div>
                       <div class="col-12 col-md-4">
                         <label class="form-label fw-semibold" for="equipment-model">Modelo</label>
-                        <div class="input-group shadow-sm">
+                        <div class="input-group input-group-sm shadow-sm">
                           <span class="input-group-text bg-light">
                             <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
                           </span>
-                          <input id="equipment-model" class="form-control" formControlName="model">
+                          <input id="equipment-model" class="form-control form-control-sm" formControlName="model">
                         </div>
                         @if (equipmentForm.controls.model.hasError('maxlength')) {
                           <div class="invalid-feedback d-block">El modelo no puede superar 255 caracteres.</div>
@@ -137,21 +137,21 @@
                     <div class="row g-3">
                       <div class="col-12 col-md-4">
                         <label class="form-label fw-semibold" for="equipment-purchase-date">Fecha de compra</label>
-                        <div class="input-group shadow-sm">
+                        <div class="input-group input-group-sm shadow-sm">
                           <span class="input-group-text bg-light">
                             <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
                           </span>
-                          <input id="equipment-purchase-date" type="date" class="form-control"
+                          <input id="equipment-purchase-date" type="date" class="form-control form-control-sm"
                             formControlName="purchase_date">
                         </div>
                       </div>
                       <div class="col-12 col-md-4">
                         <label class="form-label fw-semibold" for="equipment-purchase-cost">Costo de compra</label>
-                        <div class="input-group shadow-sm">
+                        <div class="input-group input-group-sm shadow-sm">
                           <span class="input-group-text bg-light">
                             <svg cIcon name="cilDollar" class="text-primary" aria-hidden="true"></svg>
                           </span>
-                          <input id="equipment-purchase-cost" type="number" min="0" step="0.01" class="form-control"
+                          <input id="equipment-purchase-cost" type="number" min="0" step="0.01" class="form-control form-control-sm"
                             formControlName="purchase_cost"
                             [class.is-invalid]="equipmentForm.controls.purchase_cost.invalid && equipmentForm.controls.purchase_cost.touched">
                         </div>
@@ -161,11 +161,11 @@
                       </div>
                       <div class="col-12 col-md-4">
                         <label class="form-label fw-semibold" for="equipment-warranty">Vigencia de garantía</label>
-                        <div class="input-group shadow-sm">
+                        <div class="input-group input-group-sm shadow-sm">
                           <span class="input-group-text bg-light">
                             <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
                           </span>
-                          <input id="equipment-warranty" type="date" class="form-control"
+                          <input id="equipment-warranty" type="date" class="form-control form-control-sm"
                             formControlName="warranty_until">
                         </div>
                       </div>
@@ -190,11 +190,11 @@
                     <div class="row g-3">
                       <div class="col-12 col-md-4">
                         <label class="form-label fw-semibold" for="equipment-state">Estado</label>
-                        <div class="input-group shadow-sm">
+                        <div class="input-group input-group-sm shadow-sm">
                           <span class="input-group-text bg-light">
                             <svg cIcon name="cilTask" class="text-primary" aria-hidden="true"></svg>
                           </span>
-                          <select id="equipment-state" class="form-select" formControlName="lifecycle_state">
+                          <select id="equipment-state" class="form-select form-select-sm" formControlName="lifecycle_state">
                             @for (state of lifecycleStates; track state.value) {
                               <option [value]="state.value">{{ state.label }}</option>
                             }
@@ -203,11 +203,11 @@
                       </div>
                       <div class="col-12 col-md-4">
                         <label class="form-label fw-semibold" for="equipment-condition">Condición física</label>
-                        <div class="input-group shadow-sm">
+                        <div class="input-group input-group-sm shadow-sm">
                           <span class="input-group-text bg-light">
                             <svg cIcon name="cilTask" class="text-primary" aria-hidden="true"></svg>
                           </span>
-                          <select id="equipment-condition" class="form-select" formControlName="physical_condition">
+                          <select id="equipment-condition" class="form-select form-select-sm" formControlName="physical_condition">
                             @for (condition of physicalConditions; track condition.value) {
                               <option [value]="condition.value">{{ condition.label }}</option>
                             }
@@ -216,11 +216,11 @@
                       </div>
                       <div class="col-12">
                         <label class="form-label fw-semibold" for="equipment-notes">Observaciones</label>
-                        <div class="input-group shadow-sm">
+                        <div class="input-group input-group-sm shadow-sm">
                           <span class="input-group-text bg-light">
                             <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
                           </span>
-                          <textarea id="equipment-notes" class="form-control" rows="3"
+                          <textarea id="equipment-notes" class="form-control form-control-sm" rows="3"
                             formControlName="notes"></textarea>
                         </div>
                       </div>

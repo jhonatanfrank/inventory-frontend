@@ -1,0 +1,343 @@
+<div class="container-fluid mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold mb-1">Asignación y actas</h3>
+      <small class="text-body-secondary">
+        {{ assignment?.equipment?.asset_tag || 'Detalle de asignación' }}
+      </small>
+    </div>
+    <a routerLink="/equipment-assignments/list" class="btn btn-outline-secondary btn-sm">
+      <svg cIcon name="cilChevronLeft" class="me-1" aria-hidden="true"></svg>
+      Volver al listado
+    </a>
+  </div>
+
+  @if (errorMessage) {
+    <app-error-alert [message]="errorMessage" />
+  }
+
+  @if (isLoading) {
+    <app-loading-spinner message="Cargando asignación..." />
+  } @else if (assignment) {
+    <div class="card border-0 shadow-sm rounded-3 mb-4">
+      <c-tabs [activeItemKey]="0">
+        <div class="card-header bg-body border-bottom d-flex justify-content-between align-items-center gap-3">
+          <c-tabs-list variant="underline-border" class="border-bottom-0">
+            <button cTab [itemKey]="0">
+              <svg cIcon name="cilNotes" class="me-1" aria-hidden="true"></svg>
+              Información
+            </button>
+            <button cTab [itemKey]="1">
+              <svg cIcon name="cilNotes" class="me-1" aria-hidden="true"></svg>
+              Actas
+            </button>
+          </c-tabs-list>
+          @if (assignment.returned_at) {
+            <span class="badge bg-secondary">Devuelto</span>
+          } @else {
+            <span class="badge bg-success">Asignado</span>
+          }
+        </div>
+
+        <div class="card-body p-3 p-md-4">
+          <c-tabs-content>
+            <c-tab-panel [itemKey]="0">
+              <c-accordion class="rounded-2 mb-3"
+                style="--cui-accordion-active-color: var(--cui-body-color); --cui-accordion-active-bg: var(--cui-body-bg); --cui-accordion-btn-active-icon: var(--cui-accordion-btn-icon);">
+                <c-accordion-item #deliveryPersonItem="cAccordionItem" [visible]="true">
+                  <ng-template cTemplateId="accordionHeaderTemplate">
+                    <button cAccordionButton class="small py-2 px-3"
+                      [collapsed]="!deliveryPersonItem.visible"
+                      (click)="deliveryPersonItem.toggleItem()">
+                      <svg cIcon name="cilUser" class="me-2 text-primary" aria-hidden="true"></svg>
+                      Persona que entrega
+                    </button>
+                  </ng-template>
+                  <ng-template cTemplateId="accordionBodyTemplate">
+                    <div class="accordion-body small py-2 px-3">
+                      <div class="row g-4">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label fw-semibold">Nombre del responsable</label>
+                          <div class="input-group input-group-sm shadow-sm">
+                            <span class="input-group-text bg-light">
+                              <svg cIcon name="cilUser" class="text-primary" aria-hidden="true"></svg>
+                            </span>
+                            <input class="form-control form-control-sm"
+                              [value]="assignment.assigning_user?.name || 'No registrado'" disabled>
+                          </div>
+                        </div>
+                        <div class="col-12 col-md-8">
+                          <label class="form-label fw-semibold">Correo del responsable</label>
+                          <div class="input-group input-group-sm shadow-sm">
+                            <span class="input-group-text bg-light">
+                              <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
+                            </span>
+                            <input class="form-control form-control-sm"
+                              [value]="assignment.assigning_user?.email || 'No registrado'" disabled>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-template>
+                </c-accordion-item>
+              </c-accordion>
+
+              <c-accordion class="rounded-2 mb-3"
+                style="--cui-accordion-active-color: var(--cui-body-color); --cui-accordion-active-bg: var(--cui-body-bg); --cui-accordion-btn-active-icon: var(--cui-accordion-btn-icon);">
+                <c-accordion-item #receiverItem="cAccordionItem" [visible]="true">
+                  <ng-template cTemplateId="accordionHeaderTemplate">
+                    <button cAccordionButton class="small py-2 px-3" [collapsed]="!receiverItem.visible"
+                      (click)="receiverItem.toggleItem()">
+                      <svg cIcon name="cilUser" class="me-2 text-primary" aria-hidden="true"></svg>
+                      Persona que recibe
+                    </button>
+                  </ng-template>
+                  <ng-template cTemplateId="accordionBodyTemplate">
+                    <div class="accordion-body small py-2 px-3">
+                      <div class="row g-4">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label fw-semibold">Nombre completo</label>
+                          <div class="input-group input-group-sm shadow-sm">
+                            <span class="input-group-text bg-light">
+                              <svg cIcon name="cilUser" class="text-primary" aria-hidden="true"></svg>
+                            </span>
+                            <input class="form-control form-control-sm" [value]="assignment.employee.name" disabled>
+                          </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                          <label class="form-label fw-semibold">DNI</label>
+                          <div class="input-group input-group-sm shadow-sm">
+                            <span class="input-group-text bg-light">
+                              <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
+                            </span>
+                            <input class="form-control form-control-sm"
+                              [value]="assignment.employee.dni || 'No registrado'" disabled>
+                          </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                          <label class="form-label fw-semibold">Código de empleado</label>
+                          <div class="input-group input-group-sm shadow-sm">
+                            <span class="input-group-text bg-light">
+                              <svg cIcon name="cilTags" class="text-primary" aria-hidden="true"></svg>
+                            </span>
+                            <input class="form-control form-control-sm"
+                              [value]="assignment.employee.employee_number || 'No registrado'" disabled>
+                          </div>
+                        </div>
+                        <div class="col-12">
+                          <label class="form-label fw-semibold">Correo electrónico</label>
+                          <div class="input-group input-group-sm shadow-sm">
+                            <span class="input-group-text bg-light">
+                              <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
+                            </span>
+                            <input class="form-control form-control-sm"
+                              [value]="assignment.employee.email || 'No registrado'" disabled>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-template>
+                </c-accordion-item>
+              </c-accordion>
+
+              <c-accordion class="rounded-2"
+                style="--cui-accordion-active-color: var(--cui-body-color); --cui-accordion-active-bg: var(--cui-body-bg); --cui-accordion-btn-active-icon: var(--cui-accordion-btn-icon);">
+                <c-accordion-item #equipmentItem="cAccordionItem" [visible]="true">
+                  <ng-template cTemplateId="accordionHeaderTemplate">
+                    <button cAccordionButton class="small py-2 px-3" [collapsed]="!equipmentItem.visible"
+                      (click)="equipmentItem.toggleItem()">
+                      <svg cIcon name="cilTags" class="me-2 text-primary" aria-hidden="true"></svg>
+                      Equipo
+                    </button>
+                  </ng-template>
+                  <ng-template cTemplateId="accordionBodyTemplate">
+                    <div class="accordion-body small py-2 px-3">
+                      <div class="row g-4">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label fw-semibold">Etiqueta de inventario</label>
+                          <div class="input-group input-group-sm shadow-sm">
+                            <span class="input-group-text bg-light">
+                              <svg cIcon name="cilTags" class="text-primary" aria-hidden="true"></svg>
+                            </span>
+                            <input class="form-control form-control-sm"
+                              [value]="assignment.equipment?.asset_tag || 'No disponible'" disabled>
+                          </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                          <label class="form-label fw-semibold">Equipo</label>
+                          <div class="input-group input-group-sm shadow-sm">
+                            <span class="input-group-text bg-light">
+                              <svg cIcon name="cilLayers" class="text-primary" aria-hidden="true"></svg>
+                            </span>
+                            <input class="form-control form-control-sm" [value]="equipmentDescription(assignment)" disabled>
+                          </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                          <label class="form-label fw-semibold">Número de serie</label>
+                          <div class="input-group input-group-sm shadow-sm">
+                            <span class="input-group-text bg-light">
+                              <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
+                            </span>
+                            <input class="form-control form-control-sm"
+                              [value]="assignment.equipment?.serial_number || 'No registrado'" disabled>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-template>
+                </c-accordion-item>
+              </c-accordion>
+
+              <c-accordion class="rounded-2 mt-3"
+                style="--cui-accordion-active-color: var(--cui-body-color); --cui-accordion-active-bg: var(--cui-body-bg); --cui-accordion-btn-active-icon: var(--cui-accordion-btn-icon);">
+                <c-accordion-item #recordItem="cAccordionItem" [visible]="true">
+                  <ng-template cTemplateId="accordionHeaderTemplate">
+                    <button cAccordionButton class="small py-2 px-3" [collapsed]="!recordItem.visible"
+                      (click)="recordItem.toggleItem()">
+                      <svg cIcon name="cilCalendar" class="me-2 text-primary" aria-hidden="true"></svg>
+                      Registro
+                    </button>
+                  </ng-template>
+                  <ng-template cTemplateId="accordionBodyTemplate">
+                    <div class="accordion-body small py-2 px-3">
+                      <div class="row g-4">
+                        <div class="col-12">
+                          <label class="form-label fw-semibold">Fecha de entrega</label>
+                          <div class="input-group input-group-sm shadow-sm">
+                            <span class="input-group-text bg-light">
+                              <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
+                            </span>
+                            <input class="form-control form-control-sm" [value]="assignment.assigned_at | date: 'dd/MM/yyyy HH:mm'" disabled>
+                          </div>
+                        </div>
+                        <div class="col-12">
+                          <label class="form-label fw-semibold">Observación de entrega</label>
+                          <textarea class="form-control form-control-sm" rows="3"
+                            [value]="assignment.observation_handover || 'Sin observaciones'" disabled></textarea>
+                        </div>
+                        @if (assignment.returned_at) {
+                          <div class="col-12">
+                            <label class="form-label fw-semibold">Fecha de devolución</label>
+                            <div class="input-group input-group-sm shadow-sm">
+                              <span class="input-group-text bg-light">
+                                <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
+                              </span>
+                              <input class="form-control form-control-sm"
+                                [value]="assignment.returned_at | date: 'dd/MM/yyyy HH:mm'" disabled>
+                            </div>
+                          </div>
+                          <div class="col-12">
+                            <label class="form-label fw-semibold">Observación de devolución</label>
+                            <textarea class="form-control form-control-sm" rows="3"
+                              [value]="assignment.observation_return || 'Sin observaciones'" disabled></textarea>
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  </ng-template>
+                </c-accordion-item>
+              </c-accordion>
+
+              @if (!assignment.returned_at) {
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                  <a [routerLink]="['/equipment-assignments/update', assignment.id]"
+                    class="btn btn-outline-primary btn-sm">
+                    <svg cIcon name="cilPencil" class="me-1" aria-hidden="true"></svg>
+                    Actualizar asignación
+                  </a>
+                  <a [routerLink]="['/equipment-assignments/return', assignment.id]"
+                    class="btn btn-outline-warning btn-sm">Registrar devolución</a>
+                </div>
+              }
+            </c-tab-panel>
+
+            <c-tab-panel [itemKey]="1">
+              <div class="row g-3">
+                <div class="col-12 col-xl-6">
+                  <section class="card border-0 shadow-sm rounded-3 h-100">
+                    <div class="card-header bg-body border-bottom"><strong>Acta de entrega</strong></div>
+                    <div class="card-body">
+                      @if (documentFor('delivery'); as deliveryDocument) {
+                        @if (deliveryDocument.is_current) {
+                          <div class="alert alert-success py-2">
+                            PDF firmado: <strong>{{ deliveryDocument.original_name }}</strong>
+                          </div>
+                        } @else {
+                          <div class="alert alert-warning py-2">
+                            El PDF corresponde a datos anteriores. Reemplázalo después de actualizar.
+                          </div>
+                        }
+                      } @else {
+                        <div class="alert alert-warning py-2">Aún no se adjuntó el acta firmada.</div>
+                      }
+
+                      <div class="d-flex flex-wrap gap-2">
+                        <a [routerLink]="['/equipment-assignments/preview', assignment.id, 'delivery']"
+                          class="btn btn-outline-primary btn-sm">Previsualizar plantilla</a>
+                        @if (documentFor('delivery')) {
+                          <button type="button" class="btn btn-outline-secondary btn-sm"
+                            (click)="openSignedDocument('delivery')">Ver PDF firmado</button>
+                          <button type="button" class="btn btn-outline-secondary btn-sm"
+                            (click)="downloadSignedDocument('delivery')">Descargar PDF</button>
+                        }
+                        @if (canManageDocuments) {
+                          <input #deliveryFile type="file" class="d-none" accept=".pdf,application/pdf"
+                            (change)="uploadDocument('delivery', $event)">
+                          <button type="button" class="btn btn-primary btn-sm" [disabled]="isUploading"
+                            (click)="deliveryFile.click()">
+                            {{ documentFor('delivery') ? 'Reemplazar PDF firmado' : 'Adjuntar PDF firmado' }}
+                          </button>
+                        }
+                      </div>
+                      <small class="d-block text-body-secondary mt-2">Solo PDF, máximo 10 MB.</small>
+                    </div>
+                  </section>
+                </div>
+
+                <div class="col-12 col-xl-6">
+                  <section class="card border-0 shadow-sm rounded-3 h-100">
+                    <div class="card-header bg-body border-bottom"><strong>Acta de devolución</strong></div>
+                    <div class="card-body">
+                      @if (assignment.returned_at) {
+                        @if (documentFor('return'); as returnDocument) {
+                          <div class="alert alert-success py-2">
+                            PDF firmado: <strong>{{ returnDocument.original_name }}</strong>
+                          </div>
+                        } @else {
+                          <div class="alert alert-warning py-2">Aún no se adjuntó el acta firmada.</div>
+                        }
+                        <div class="d-flex flex-wrap gap-2">
+                          <a [routerLink]="['/equipment-assignments/preview', assignment.id, 'return']"
+                            class="btn btn-outline-primary btn-sm">Previsualizar plantilla</a>
+                          @if (documentFor('return')) {
+                            <button type="button" class="btn btn-outline-secondary btn-sm"
+                              (click)="openSignedDocument('return')">Ver PDF firmado</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm"
+                              (click)="downloadSignedDocument('return')">Descargar PDF</button>
+                          }
+                          @if (canManageDocuments) {
+                            <input #returnFile type="file" class="d-none" accept=".pdf,application/pdf"
+                              (change)="uploadDocument('return', $event)">
+                            <button type="button" class="btn btn-primary btn-sm" [disabled]="isUploading"
+                              (click)="returnFile.click()">
+                              {{ documentFor('return') ? 'Reemplazar PDF firmado' : 'Adjuntar PDF firmado' }}
+                            </button>
+                          }
+                        </div>
+                        <small class="d-block text-body-secondary mt-2">Solo PDF, máximo 10 MB.</small>
+                      } @else {
+                        <div class="alert alert-info mb-0">
+                          Registra primero la devolución para generar o adjuntar su acta.
+                        </div>
+                      }
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </c-tab-panel>
+          </c-tabs-content>
+        </div>
+      </c-tabs>
+    </div>
+  }
+</div>

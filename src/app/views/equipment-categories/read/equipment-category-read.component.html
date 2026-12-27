@@ -61,21 +61,21 @@
               <div class="row g-4">
                 <div class="col-12 col-md-4">
                   <label class="form-label fw-semibold" for="category-code">Código</label>
-                  <div class="input-group shadow-sm">
+                  <div class="input-group input-group-sm shadow-sm">
                     <span class="input-group-text bg-light">
                       <svg cIcon name="cilTags" class="text-primary" aria-hidden="true"></svg>
                     </span>
-                    <input id="category-code" type="text" class="form-control" [value]="category.code" disabled>
+                    <input id="category-code" type="text" class="form-control form-control-sm" [value]="category.code" disabled>
                   </div>
                 </div>
 
                 <div class="col-12 col-md-4">
                   <label class="form-label fw-semibold" for="category-name">Nombre</label>
-                  <div class="input-group shadow-sm">
+                  <div class="input-group input-group-sm shadow-sm">
                     <span class="input-group-text bg-light">
                       <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
                     </span>
-                    <input id="category-name" type="text" class="form-control" [value]="category.name" disabled>
+                    <input id="category-name" type="text" class="form-control form-control-sm" [value]="category.name" disabled>
                   </div>
                 </div>
 
@@ -83,11 +83,11 @@
                   <label class="form-label fw-semibold" for="category-equipment-count">
                     Equipos registrados
                   </label>
-                  <div class="input-group shadow-sm">
+                  <div class="input-group input-group-sm shadow-sm">
                     <span class="input-group-text bg-light">
                       <svg cIcon name="cilLayers" class="text-primary" aria-hidden="true"></svg>
                     </span>
-                    <input id="category-equipment-count" type="number" class="form-control"
+                    <input id="category-equipment-count" type="number" class="form-control form-control-sm"
                       [value]="category.equipment_count ?? 0" disabled>
                   </div>
                 </div>
@@ -112,22 +112,22 @@
               <div class="row g-4">
                 <div class="col-12 col-md-4">
                   <label class="form-label fw-semibold" for="category-created-at">Creado</label>
-                  <div class="input-group shadow-sm">
+                  <div class="input-group input-group-sm shadow-sm">
                     <span class="input-group-text bg-light">
                       <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
                     </span>
-                    <input id="category-created-at" type="text" class="form-control"
+                    <input id="category-created-at" type="text" class="form-control form-control-sm"
                       [value]="category.created_at | date: 'dd/MM/yyyy HH:mm'" disabled>
                   </div>
                 </div>
 
                 <div class="col-12 col-md-8">
                   <label class="form-label fw-semibold" for="category-updated-at">Actualizado</label>
-                  <div class="input-group shadow-sm">
+                  <div class="input-group input-group-sm shadow-sm">
                     <span class="input-group-text bg-light">
                       <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
                     </span>
-                    <input id="category-updated-at" type="text" class="form-control"
+                    <input id="category-updated-at" type="text" class="form-control form-control-sm"
                       [value]="category.updated_at | date: 'dd/MM/yyyy HH:mm'" disabled>
                   </div>
                 </div>

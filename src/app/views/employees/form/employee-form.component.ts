@@ -39,6 +39,7 @@ export class EmployeeFormComponent implements OnInit {
       validators: [Validators.required, Validators.pattern(/\S/), Validators.maxLength(255)],
     }),
     email: new FormControl('', [Validators.email, Validators.maxLength(255)]),
+    dni: new FormControl('', Validators.maxLength(20)),
   });
 
   employee: Employee | null = null;
@@ -79,6 +80,7 @@ export class EmployeeFormComponent implements OnInit {
         this.employeeForm.setValue({
           name: response.data.name,
           email: response.data.email ?? '',
+          dni: response.data.dni ?? '',
         });
         this.isFormReady = true;
         this.isLoading = false;
@@ -111,6 +113,7 @@ export class EmployeeFormComponent implements OnInit {
     const request: EmployeeRequest = {
       name: formValue.name.trim(),
       email: this.nullIfBlank(formValue.email),
+      dni: this.nullIfBlank(formValue.dni),
     };
 
     this.isSubmitting = true;

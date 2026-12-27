@@ -1,0 +1,165 @@
+.receipt-sheet {
+  width: min(100%, 850px);
+  min-height: 1000px;
+  margin: 0 auto;
+  padding: 56px 64px;
+  background: #fff;
+  color: #172033;
+  box-shadow: 0 2px 18px rgb(22 29 37 / 12%);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.receipt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #49566a;
+}
+
+.receipt-brand {
+  color: #174f7a;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.receipt-brand-subtitle,
+.receipt-code {
+  color: #667085;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  margin: 32px 0 10px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.receipt-intro {
+  margin: 0 0 26px;
+  text-align: center;
+  color: #475467;
+}
+
+.receipt-section {
+  margin-top: 23px;
+}
+
+.receipt-section h2 {
+  padding-bottom: 6px;
+  border-bottom: 1px solid #d0d5dd;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.receipt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 26px;
+}
+
+.receipt-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.receipt-grid span {
+  color: #667085;
+  font-size: 11px;
+}
+
+.receipt-grid strong {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.receipt-observation p {
+  min-height: 48px;
+  margin-bottom: 0;
+  white-space: pre-wrap;
+}
+
+.receipt-terms {
+  margin-top: 28px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.receipt-signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 54px;
+  margin-top: 84px;
+  text-align: center;
+}
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.signature-line {
+  margin-bottom: 5px;
+  border-top: 1px solid #172033;
+}
+
+.signature small {
+  color: #667085;
+}
+
+@media (max-width: 700px) {
+  .receipt-sheet {
+    min-height: 0;
+    padding: 28px 22px;
+  }
+
+  .receipt-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .receipt-signatures {
+    gap: 24px;
+    margin-top: 56px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  :host {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #fff;
+  }
+
+  .container-fluid {
+    padding: 0 !important;
+  }
+
+  .receipt-sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 17mm 18mm;
+    box-shadow: none;
+  }
+
+  .receipt-signatures,
+  .receipt-terms,
+  .receipt-section {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,243 @@
+<div class="container-fluid mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold mb-1">Actualizar asignación</h3>
+      <small class="text-body-secondary">Corrige todos los datos de entrega de este equipo</small>
+    </div>
+    @if (assignment) {
+      <a routerLink="/equipment-assignments/list" class="btn btn-outline-secondary btn-sm">
+        <svg cIcon name="cilChevronLeft" class="me-1" aria-hidden="true"></svg>
+        Volver al listado
+      </a>
+    } @else {
+      <a routerLink="/equipment-assignments/list" class="btn btn-outline-secondary btn-sm">Volver</a>
+    }
+  </div>
+
+  @if (errorMessage) {
+    <app-error-alert [message]="errorMessage" />
+  }
+
+  @if (isLoading) {
+    <app-loading-spinner message="Cargando asignación..." />
+  } @else if (assignment?.returned_at) {
+    <div class="alert alert-warning">
+      Esta asignación ya fue devuelta y su información no se puede actualizar.
+    </div>
+  } @else if (assignment) {
+    @if (hasDeliveryDocument()) {
+      <div class="alert alert-info">
+        Si cambias estos datos, previsualiza una nueva acta y reemplaza el PDF firmado para que coincida.
+      </div>
+    }
+
+    @if (employeeError) {
+      <app-error-alert [message]="employeeError" />
+      <button type="button" class="btn btn-outline-secondary btn-sm mb-3"
+        (click)="loadEmployees(employeePagination?.current_page ?? 1)">
+        Reintentar empleados
+      </button>
+    }
+
+    @if (equipmentError) {
+      <app-error-alert [message]="equipmentError" />
+      <button type="button" class="btn btn-outline-secondary btn-sm mb-3"
+        (click)="loadAvailableEquipment(equipmentPagination?.current_page ?? 1)">
+        Reintentar equipos
+      </button>
+    }
+
+    <div class="card border-0 shadow-sm rounded-3">
+      <div class="card-header bg-body border-bottom">
+        <ul class="nav nav-underline align-items-center"
+          style="--cui-nav-underline-link-active-color: var(--cui-primary);">
+          <li class="nav-item">
+            <span class="nav-link active">
+              <svg cIcon name="cilNotes" class="me-1" aria-hidden="true"></svg>
+              Datos de la asignación
+            </span>
+          </li>
+        </ul>
+      </div>
+      <div class="card-body p-3 p-md-4">
+        <form [formGroup]="assignmentForm" (ngSubmit)="save()" novalidate>
+          <c-accordion class="rounded-2 mb-3"
+            style="--cui-accordion-active-color: var(--cui-body-color); --cui-accordion-active-bg: var(--cui-body-bg); --cui-accordion-btn-active-icon: var(--cui-accordion-btn-icon);">
+            <c-accordion-item #assignmentItem="cAccordionItem" [visible]="true">
+              <ng-template cTemplateId="accordionHeaderTemplate">
+                <button cAccordionButton class="small py-2 px-3" [collapsed]="!assignmentItem.visible"
+                  (click)="assignmentItem.toggleItem()">
+                  <svg cIcon name="cilTags" class="me-2 text-primary" aria-hidden="true"></svg>
+                  Equipo, persona y fecha
+                </button>
+              </ng-template>
+              <ng-template cTemplateId="accordionBodyTemplate">
+                <div class="accordion-body small py-2 px-3">
+                  <div class="row align-items-end g-3">
+                    <div class="col-12 col-md-4">
+                      <label class="form-label fw-semibold" for="assignment-update-date">Fecha y hora de entrega</label>
+                      <input id="assignment-update-date" type="datetime-local" class="form-control form-control-sm"
+                        formControlName="assigned_at"
+                        [class.is-invalid]="assignmentForm.controls.assigned_at.invalid && assignmentForm.controls.assigned_at.touched">
+                      @if (assignmentForm.controls.assigned_at.touched
+                        && assignmentForm.controls.assigned_at.hasError('required')) {
+                        <div class="invalid-feedback">La fecha de entrega es obligatoria.</div>
+                      }
+                    </div>
+
+                    <div class="col-12 col-md-8">
+                      <label class="form-label fw-semibold" for="assignment-update-employee">Empleado que recibe</label>
+                      <select id="assignment-update-employee" class="form-select form-select-sm" formControlName="employee_id"
+                        [class.is-invalid]="assignmentForm.controls.employee_id.invalid && assignmentForm.controls.employee_id.touched">
+                        @if (assignment && !isCurrentEmployeeOnPage()) {
+                          <option [ngValue]="assignment.employee_id">
+                            {{ assignment.employee.name }} (actual)
+                          </option>
+                        }
+                        @for (employee of employees; track employee.id) {
+                          <option [ngValue]="employee.id">
+                            {{ employee.name }}{{ employee.employee_number ? ' · ' + employee.employee_number : '' }}
+                          </option>
+                        }
+                      </select>
+                      @if (assignmentForm.controls.employee_id.touched
+                        && assignmentForm.controls.employee_id.hasError('required')) {
+                        <div class="invalid-feedback">Selecciona a quien recibirá el equipo.</div>
+                      }
+                      @if (employeePagination && employeePagination.last_page > 1) {
+                        <div class="d-flex justify-content-between align-items-center gap-2 mt-2">
+                          <span class="text-body-secondary">
+                            Página {{ employeePagination.current_page }} de {{ employeePagination.last_page }}
+                          </span>
+                          <div class="btn-group btn-group-sm" role="group" aria-label="Paginación de empleados">
+                            <button type="button" class="btn btn-outline-secondary"
+                              [disabled]="employeePagination.current_page <= 1 || isLoadingEmployees"
+                              (click)="loadEmployees(employeePagination.current_page - 1)">Anterior</button>
+                            <button type="button" class="btn btn-outline-secondary"
+                              [disabled]="employeePagination.current_page >= employeePagination.last_page || isLoadingEmployees"
+                              (click)="loadEmployees(employeePagination.current_page + 1)">Siguiente</button>
+                          </div>
+                        </div>
+                      }
+                    </div>
+
+                  </div>
+
+                  <div class="mt-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <label class="form-label fw-semibold mb-0">Equipo asignado</label>
+                      @if (assignmentForm.controls.equipment_id.touched
+                        && assignmentForm.controls.equipment_id.hasError('required')) {
+                        <span class="text-danger small">Selecciona el equipo asignado.</span>
+                      }
+                    </div>
+
+                    @if (equipmentOptions.length > 0) {
+                      <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                          <thead>
+                            <tr class="text-body-secondary small text-uppercase border-bottom">
+                              <th scope="col" class="py-2">Seleccionar</th>
+                              <th scope="col" class="py-2">Etiqueta</th>
+                              <th scope="col" class="py-2">Categoría</th>
+                              <th scope="col" class="py-2">Equipo</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            @for (equipment of equipmentOptions; track equipment.id) {
+                              <tr [class.table-active]="assignmentForm.controls.equipment_id.value === equipment.id"
+                                style="cursor: pointer" (click)="selectEquipment(equipment.id)">
+                                <td class="py-2">
+                                  <input type="radio" class="form-check-input small"
+                                    name="assignment-update-equipment"
+                                    [checked]="assignmentForm.controls.equipment_id.value === equipment.id"
+                                    [attr.aria-label]="'Seleccionar equipo ' + equipment.asset_tag"
+                                    (click)="$event.stopPropagation()"
+                                    (change)="selectEquipment(equipment.id)">
+                                </td>
+                                <td class="py-2 fw-semibold">
+                                  {{ equipment.asset_tag }}
+                                  @if (equipment.id === assignment.equipment_id) {
+                                    <span class="badge bg-secondary ms-1">Actual</span>
+                                  }
+                                </td>
+                                <td class="py-2">{{ equipment.category?.name || 'Sin categoría' }}</td>
+                                <td class="py-2">{{ equipmentDescription(equipment) }}</td>
+                              </tr>
+                            }
+                          </tbody>
+                        </table>
+                      </div>
+                    } @else if (isLoadingEquipment) {
+                      <app-loading-spinner message="Cargando equipos disponibles..." />
+                    } @else {
+                      <p class="text-body-secondary mb-0">No hay otros equipos disponibles.</p>
+                    }
+
+                    @if (equipmentPagination && equipmentPagination.last_page > 1) {
+                      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-3">
+                        <span class="text-body-secondary">
+                          Página {{ equipmentPagination.current_page }} de {{ equipmentPagination.last_page }}
+                          · {{ equipmentPagination.total }} disponibles
+                        </span>
+                        <div class="btn-group btn-group-sm" role="group" aria-label="Paginación de equipos">
+                          <button type="button" class="btn btn-outline-secondary"
+                            [disabled]="equipmentPagination.current_page <= 1 || isLoadingEquipment"
+                            (click)="loadAvailableEquipment(equipmentPagination.current_page - 1)">Anterior</button>
+                          <button type="button" class="btn btn-outline-secondary"
+                            [disabled]="equipmentPagination.current_page >= equipmentPagination.last_page || isLoadingEquipment"
+                            (click)="loadAvailableEquipment(equipmentPagination.current_page + 1)">Siguiente</button>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </ng-template>
+            </c-accordion-item>
+          </c-accordion>
+
+          <c-accordion class="rounded-2"
+            style="--cui-accordion-active-color: var(--cui-body-color); --cui-accordion-active-bg: var(--cui-body-bg); --cui-accordion-btn-active-icon: var(--cui-accordion-btn-icon);">
+            <c-accordion-item #deliveryObservationItem="cAccordionItem" [visible]="true">
+              <ng-template cTemplateId="accordionHeaderTemplate">
+                <button cAccordionButton class="small py-2 px-3" [collapsed]="!deliveryObservationItem.visible"
+                  (click)="deliveryObservationItem.toggleItem()">
+                  <svg cIcon name="cilNotes" class="me-2 text-primary" aria-hidden="true"></svg>
+                  Entrega
+                </button>
+              </ng-template>
+              <ng-template cTemplateId="accordionBodyTemplate">
+                <div class="accordion-body small py-2 px-3">
+                  <label class="form-label fw-semibold" for="assignment-update-observation">
+                    Observación de entrega
+                  </label>
+                  <textarea id="assignment-update-observation" class="form-control form-control-sm" rows="3" maxlength="5000"
+                    formControlName="observation_handover"
+                    placeholder="Condición, daños u otra observación de entrega"></textarea>
+                  @if (assignmentForm.controls.observation_handover.touched
+                    && assignmentForm.controls.observation_handover.hasError('maxlength')) {
+                    <div class="invalid-feedback d-block">Máximo 5000 caracteres.</div>
+                  }
+                </div>
+              </ng-template>
+            </c-accordion-item>
+          </c-accordion>
+
+          <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+            <a routerLink="/equipment-assignments/list" class="btn btn-outline-secondary btn-sm">Cancelar</a>
+            <button type="submit" class="btn btn-primary btn-sm"
+              [disabled]="isSubmitting || isLoadingEmployees || isLoadingEquipment || !!employeeError || !!equipmentError">
+              @if (isSubmitting) {
+                <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+                Guardando...
+              } @else {
+                <svg cIcon name="cilSave" class="me-1" aria-hidden="true"></svg>
+                Guardar cambios
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

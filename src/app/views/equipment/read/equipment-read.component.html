@@ -73,76 +73,76 @@
                 <div class="row g-4">
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="equipment-asset-tag">Etiqueta de inventario</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilTags" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="equipment-asset-tag" class="form-control" [value]="equipment.asset_tag" disabled>
+                      <input id="equipment-asset-tag" class="form-control form-control-sm" [value]="equipment.asset_tag" disabled>
                     </div>
                   </div>
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="equipment-category">Categoría</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilLayers" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="equipment-category" class="form-control"
+                      <input id="equipment-category" class="form-control form-control-sm"
                         [value]="equipment.category?.name || 'No disponible'" disabled>
                     </div>
                   </div>
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="equipment-serial">Número de serie</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="equipment-serial" class="form-control"
+                      <input id="equipment-serial" class="form-control form-control-sm"
                         [value]="equipment.serial_number || 'No registrado'" disabled>
                     </div>
                   </div>
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="equipment-brand">Marca</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilTask" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="equipment-brand" class="form-control"
+                      <input id="equipment-brand" class="form-control form-control-sm"
                         [value]="equipment.brand || 'No registrada'" disabled>
                     </div>
                   </div>
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="equipment-model">Modelo</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="equipment-model" class="form-control"
+                      <input id="equipment-model" class="form-control form-control-sm"
                         [value]="equipment.model || 'No registrado'" disabled>
                     </div>
                   </div>
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="equipment-state">Estado</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilTask" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="equipment-state" class="form-control"
+                      <input id="equipment-state" class="form-control form-control-sm"
                         [value]="lifecycleLabels[equipment.lifecycle_state]" disabled>
                     </div>
                   </div>
                   <div class="col-12 col-md-8">
                     <label class="form-label fw-semibold" for="equipment-condition">Condición física</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilTask" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="equipment-condition" class="form-control"
+                      <input id="equipment-condition" class="form-control form-control-sm"
                         [value]="conditionLabels[equipment.physical_condition]" disabled>
                     </div>
                   </div>
                   <div class="col-12">
                     <label class="form-label fw-semibold" for="equipment-notes">Observaciones</label>
-                    <textarea id="equipment-notes" class="form-control" rows="3"
+                    <textarea id="equipment-notes" class="form-control form-control-sm" rows="3"
                       [value]="equipment.notes || 'Sin observaciones'" disabled></textarea>
                   </div>
                 </div>
@@ -166,33 +166,33 @@
                 <div class="row g-4">
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="equipment-purchase-date">Fecha de compra</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="equipment-purchase-date" class="form-control"
+                      <input id="equipment-purchase-date" class="form-control form-control-sm"
                         [value]="equipment.purchase_date ? (equipment.purchase_date | date: 'dd/MM/yyyy') : 'No registrada'"
                         disabled>
                     </div>
                   </div>
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="equipment-purchase-cost">Costo de compra</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilDollar" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="equipment-purchase-cost" class="form-control"
+                      <input id="equipment-purchase-cost" class="form-control form-control-sm"
                         [value]="equipment.purchase_cost !== null ? (equipment.purchase_cost | number: '1.2-2') : 'No registrado'"
                         disabled>
                     </div>
                   </div>
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="equipment-warranty">Vigencia de garantía</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="equipment-warranty" class="form-control"
+                      <input id="equipment-warranty" class="form-control form-control-sm"
                         [value]="equipment.warranty_until ? (equipment.warranty_until | date: 'dd/MM/yyyy') : 'No registrada'"
                         disabled>
                     </div>
@@ -218,21 +218,21 @@
                 <div class="row g-4">
                   <div class="col-12 col-md-4">
                     <label class="form-label fw-semibold" for="equipment-created-at">Creado</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="equipment-created-at" class="form-control"
+                      <input id="equipment-created-at" class="form-control form-control-sm"
                         [value]="equipment.created_at | date: 'dd/MM/yyyy HH:mm'" disabled>
                     </div>
                   </div>
                   <div class="col-12 col-md-8">
                     <label class="form-label fw-semibold" for="equipment-updated-at">Actualizado</label>
-                    <div class="input-group shadow-sm">
+                    <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
                         <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
                       </span>
-                      <input id="equipment-updated-at" class="form-control"
+                      <input id="equipment-updated-at" class="form-control form-control-sm"
                         [value]="equipment.updated_at | date: 'dd/MM/yyyy HH:mm'" disabled>
                     </div>
                   </div>

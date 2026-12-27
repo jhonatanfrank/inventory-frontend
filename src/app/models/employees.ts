@@ -6,6 +6,7 @@ export interface Employee {
   employee_number: string | null;
   name: string;
   email: string | null;
+  dni: string | null;
   active: boolean;
   created_at: string;
   updated_at: string;
@@ -14,6 +15,7 @@ export interface Employee {
 export interface EmployeeRequest {
   name: string;
   email?: string | null;
+  dni?: string | null;
   user_id?: number | null;
   active?: boolean;
 }

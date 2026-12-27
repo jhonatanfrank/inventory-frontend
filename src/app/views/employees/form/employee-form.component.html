@@ -60,13 +60,13 @@
                   <div class="row g-4">
                     <div class="col-12 col-md-4">
                       <label class="form-label fw-semibold" for="employee-name">Nombre completo</label>
-                      <div class="input-group shadow-sm">
+                      <div class="input-group input-group-sm shadow-sm">
                         <span class="input-group-text bg-light">
                           <svg cIcon name="cilUser" class="text-primary" aria-hidden="true"></svg>
                         </span>
                         <input
                           id="employee-name"
-                          class="form-control"
+                          class="form-control form-control-sm"
                           formControlName="name"
                           autocomplete="name"
                           [class.is-invalid]="employeeForm.controls.name.invalid && employeeForm.controls.name.touched"
@@ -82,11 +82,11 @@
                     </div>
                     <div class="col-12 col-md-4">
                       <label class="form-label fw-semibold" for="employee-number">Código de empleado</label>
-                      <div class="input-group shadow-sm">
+                      <div class="input-group input-group-sm shadow-sm">
                         <span class="input-group-text bg-light">
                           <svg cIcon name="cilTags" class="text-primary" aria-hidden="true"></svg>
                         </span>
-                        <input id="employee-number" class="form-control"
+                        <input id="employee-number" class="form-control form-control-sm"
                           [value]="employee?.employee_number || (isEditing ? 'No registrado' : 'Se asignará al guardar')"
                           disabled>
                       </div>
@@ -94,14 +94,14 @@
                     </div>
                     <div class="col-12 col-md-4">
                       <label class="form-label fw-semibold" for="employee-email">Correo electrónico</label>
-                      <div class="input-group shadow-sm">
+                      <div class="input-group input-group-sm shadow-sm">
                         <span class="input-group-text bg-light">
                           <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
                         </span>
                         <input
                           id="employee-email"
                           type="email"
-                          class="form-control"
+                          class="form-control form-control-sm"
                           formControlName="email"
                           autocomplete="email"
                           [class.is-invalid]="employeeForm.controls.email.invalid && employeeForm.controls.email.touched"
@@ -113,6 +113,15 @@
                         <div class="invalid-feedback d-block">El correo no puede superar 255 caracteres.</div>
                       }
                       <small class="text-body-secondary">Opcional; no requiere una cuenta de acceso al sistema.</small>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label fw-semibold" for="employee-dni">DNI</label>
+                      <input id="employee-dni" class="form-control form-control-sm" formControlName="dni"
+                        maxlength="20" autocomplete="off"
+                        [class.is-invalid]="employeeForm.controls.dni.invalid && employeeForm.controls.dni.touched">
+                      @if (employeeForm.controls.dni.touched && employeeForm.controls.dni.hasError('maxlength')) {
+                        <div class="invalid-feedback d-block">El DNI no puede superar 20 caracteres.</div>
+                      }
                     </div>
                   </div>
                 </div>
@@ -136,21 +145,21 @@
                     <div class="row g-4">
                       <div class="col-12 col-md-4">
                         <label class="form-label fw-semibold" for="employee-created-at">Creado</label>
-                        <div class="input-group shadow-sm">
+                        <div class="input-group input-group-sm shadow-sm">
                           <span class="input-group-text bg-light">
                             <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
                           </span>
-                          <input id="employee-created-at" class="form-control"
+                          <input id="employee-created-at" class="form-control form-control-sm"
                             [value]="employee.created_at | date: 'dd/MM/yyyy HH:mm'" disabled>
                         </div>
                       </div>
                       <div class="col-12 col-md-8">
                         <label class="form-label fw-semibold" for="employee-updated-at">Actualizado</label>
-                        <div class="input-group shadow-sm">
+                        <div class="input-group input-group-sm shadow-sm">
                           <span class="input-group-text bg-light">
                             <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
                           </span>
-                          <input id="employee-updated-at" class="form-control"
+                          <input id="employee-updated-at" class="form-control form-control-sm"
                             [value]="employee.updated_at | date: 'dd/MM/yyyy HH:mm'" disabled>
                         </div>
                       </div>

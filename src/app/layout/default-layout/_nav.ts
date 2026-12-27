@@ -72,4 +72,22 @@ export const navItems: CustomNavData[] = [
       },
     ],
   },
+  {
+    name: 'Asignación de equipos',
+    iconComponent: { name: 'cil-tags' },
+    children: [
+      {
+        name: 'Lista',
+        url: '/equipment-assignments/list',
+        iconComponent: { name: 'cil-list' },
+        permission: 'list_equipment_assignment',
+      },
+      {
+        name: 'Crear',
+        url: '/equipment-assignments/create',
+        iconComponent: { name: 'cil-tags' },
+        permission: 'create_equipment_assignment',
+      },
+    ],
+  },
 ];
