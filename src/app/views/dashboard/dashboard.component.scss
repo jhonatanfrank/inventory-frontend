@@ -1,7 +1,134 @@
 :host {
-  .legend {
-    small {
-      font-size: x-small;
-    }
+  display: block;
+}
+
+.dashboard-card {
+  border: 1px solid var(--cui-border-color);
+  border-radius: 0.75rem;
+  box-shadow: var(--cui-box-shadow-sm);
+}
+
+.dashboard-kpi {
+  border: 0;
+  border-radius: 0.75rem;
+  color: #fff;
+  overflow: hidden;
+
+  .dashboard-kpi-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    opacity: 0.95;
   }
+
+  .dashboard-kpi-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  small {
+    opacity: 0.9;
+  }
+}
+
+.dashboard-kpi--primary {
+  background: var(--cui-primary);
+}
+
+.dashboard-kpi--info {
+  background: #248bb5;
+}
+
+.dashboard-kpi--warning {
+  background: #956200;
+}
+
+.dashboard-kpi--danger {
+  background: var(--cui-danger);
+}
+
+.dashboard-kpi-icon {
+  opacity: 0.8;
+}
+
+.dashboard-shortcut {
+  border: 1px solid var(--cui-border-color);
+  border-radius: 0.75rem;
+  color: var(--cui-body-color);
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    border-color: var(--cui-primary);
+    color: var(--cui-body-color);
+    transform: translateY(-2px);
+  }
+}
+
+.dashboard-shortcut-brand {
+  align-items: center;
+  background: var(--cui-tertiary-bg);
+  display: flex;
+  justify-content: center;
+  min-width: 5rem;
+}
+
+.dashboard-shortcut--primary .dashboard-shortcut-brand {
+  color: var(--cui-primary);
+}
+
+.dashboard-shortcut--info .dashboard-shortcut-brand {
+  color: #248bb5;
+}
+
+.dashboard-shortcut--success .dashboard-shortcut-brand {
+  color: var(--cui-success);
+}
+
+.dashboard-shortcut-content {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  padding: 1rem;
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  strong {
+    font-size: 1.35rem;
+  }
+
+  span {
+    color: var(--cui-secondary-color);
+    font-size: 0.8rem;
+  }
+}
+
+.dashboard-chart {
+  height: 280px;
+  position: relative;
+}
+
+.dashboard-progress {
+  height: 0.5rem;
+}
+
+.dashboard-empty-state {
+  background: var(--cui-tertiary-bg);
+  border-radius: 0.5rem;
+  color: var(--cui-secondary-color);
+  padding: 1rem;
+  text-align: center;
+}
+
+.dashboard-activity-table {
+  min-width: 32rem;
 }

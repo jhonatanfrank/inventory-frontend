@@ -24,6 +24,11 @@ export const routes: Routes = [
         data: { permission: 'dashboard' }
       },
       {
+        path: 'profile',
+        loadComponent: () => import('./views/profile/profile.component').then((m) => m.ProfileComponent),
+        data: { title: 'Mi perfil' }
+      },
+      {
         path: 'equipment-categories',
         loadChildren: () =>
           import('./views/equipment-categories/routes').then((m) => m.routes),

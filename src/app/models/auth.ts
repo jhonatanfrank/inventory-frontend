@@ -17,3 +17,26 @@ export interface AuthUser {
   role: string;
   permissions: string[];
 }
+
+export interface UpdateProfileRequest {
+  password: string;
+  password_confirmation: string;
+}
+
+export interface ProfileUpdateResponse {
+  success: boolean;
+  message: string;
+  data: {
+    user: {
+      id: number;
+      name: string;
+      email: string;
+      role: string | null;
+      created_at: string;
+      updated_at: string;
+    };
+    access_token: string;
+    token_type: string;
+    expires_in: number;
+  };
+}

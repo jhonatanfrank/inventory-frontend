@@ -1,0 +1,179 @@
+<div class="container-fluid mt-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <h3 class="fw-bold mb-1">
+        <svg cIcon name="cilUser" class="text-primary me-2" aria-hidden="true"></svg>
+        Mi perfil
+      </h3>
+      <small class="text-body-secondary">Consulta tus datos y actualiza tu contraseña</small>
+    </div>
+    <a class="btn btn-outline-secondary btn-sm" routerLink="/dashboard">
+      <svg cIcon name="cilChevronLeft" class="me-1" aria-hidden="true"></svg>
+      Volver al panel
+    </a>
+  </div>
+
+  @if (errorMessage) {
+    <app-error-alert [message]="errorMessage" />
+  }
+
+  @if (isLoading) {
+    <app-loading-spinner message="Cargando perfil..." />
+  } @else if (profile) {
+    <div class="card border-0 shadow-sm rounded-3">
+      <div class="card-header bg-body border-bottom">
+        <ul class="nav nav-underline align-items-center"
+          style="--cui-nav-underline-link-active-color: var(--cui-primary);">
+          <li class="nav-item">
+            <span class="nav-link active">
+              <svg cIcon name="cilNotes" class="me-1" aria-hidden="true"></svg>
+              Perfil
+            </span>
+          </li>
+          <li class="nav-item ms-auto me-2">
+            <span class="badge rounded-2 px-2 py-1 text-white bg-primary">{{ profile.role || 'Sin rol' }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card-body p-3 p-md-4">
+        <form [formGroup]="profileForm" (ngSubmit)="save()" novalidate>
+          <c-accordion class="rounded-2 mb-3"
+            style="--cui-accordion-active-color: var(--cui-body-color); --cui-accordion-active-bg: var(--cui-body-bg); --cui-accordion-btn-active-icon: var(--cui-accordion-btn-icon);">
+            <c-accordion-item #accountItem="cAccordionItem" [visible]="true">
+              <ng-template cTemplateId="accordionHeaderTemplate">
+                <button type="button" cAccordionButton class="small py-2 px-3"
+                  [collapsed]="!accountItem.visible" (click)="accountItem.toggleItem()">
+                  <svg cIcon name="cilUser" class="me-2 text-primary" aria-hidden="true"></svg>
+                  Información de la cuenta
+                </button>
+              </ng-template>
+              <ng-template cTemplateId="accordionBodyTemplate">
+                <div class="accordion-body small py-2 px-3">
+                  <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                      <label class="form-label fw-semibold" for="profile-name">Nombre completo</label>
+                      <div class="input-group input-group-sm shadow-sm">
+                        <span class="input-group-text bg-light">
+                          <svg cIcon name="cilUser" class="text-primary" aria-hidden="true"></svg>
+                        </span>
+                        <input id="profile-name" class="form-control form-control-sm"
+                          [value]="profile.name" autocomplete="name" disabled>
+                      </div>
+                    </div>
+                    <div class="col-12 col-md-8">
+                      <label class="form-label fw-semibold" for="profile-email">Correo electrónico</label>
+                      <div class="input-group input-group-sm shadow-sm">
+                        <span class="input-group-text bg-light">
+                          <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
+                        </span>
+                        <input id="profile-email" type="email" class="form-control form-control-sm"
+                          [value]="profile.email" autocomplete="email" disabled>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ng-template>
+            </c-accordion-item>
+          </c-accordion>
+
+          <c-accordion class="rounded-2 mb-3"
+            style="--cui-accordion-active-color: var(--cui-body-color); --cui-accordion-active-bg: var(--cui-body-bg); --cui-accordion-btn-active-icon: var(--cui-accordion-btn-icon);">
+            <c-accordion-item #securityItem="cAccordionItem" [visible]="true">
+              <ng-template cTemplateId="accordionHeaderTemplate">
+                <button type="button" cAccordionButton class="small py-2 px-3"
+                  [collapsed]="!securityItem.visible" (click)="securityItem.toggleItem()">
+                  <svg cIcon name="cilLockLocked" class="me-2 text-primary" aria-hidden="true"></svg>
+                  Cambiar contraseña
+                </button>
+              </ng-template>
+              <ng-template cTemplateId="accordionBodyTemplate">
+                <div class="accordion-body small py-2 px-3">
+                  <p class="text-body-secondary mb-3">
+                    Ingresa una nueva contraseña y confírmala para actualizar el acceso a tu cuenta.
+                  </p>
+                  <c-callout color="info" class="mb-3">
+                    <strong>La contraseña debe cumplir estos requisitos:</strong>
+                    <ul class="mb-0 mt-2 ps-3">
+                      @for (requirement of passwordRequirements; track requirement.label) {
+                        <li
+                          [class.text-success]="requirement.met"
+                          [class.text-danger]="profileForm.controls.password.touched && !requirement.met">
+                          {{ requirement.label }}
+                        </li>
+                      }
+                    </ul>
+                  </c-callout>
+                  <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                      <label class="form-label fw-semibold" for="profile-password">Nueva contraseña</label>
+                      <div class="input-group input-group-sm shadow-sm">
+                        <span class="input-group-text bg-light">
+                          <svg cIcon name="cilLockLocked" class="text-primary" aria-hidden="true"></svg>
+                        </span>
+                        <input id="profile-password" type="password" class="form-control form-control-sm"
+                          formControlName="password" autocomplete="new-password"
+                          [class.is-invalid]="profileForm.controls.password.invalid
+                            && profileForm.controls.password.touched">
+                      </div>
+                      @if (profileForm.controls.password.touched
+                        && profileForm.controls.password.hasError('required')) {
+                        <div class="invalid-feedback d-block">La nueva contraseña es obligatoria.</div>
+                      } @else if (profileForm.controls.password.touched && profileForm.controls.password.invalid) {
+                        <div class="invalid-feedback d-block">La contraseña no cumple los requisitos indicados.</div>
+                      }
+                    </div>
+                    <div class="col-12 col-md-8">
+                      <label class="form-label fw-semibold" for="profile-password-confirmation">
+                        Confirmar nueva contraseña
+                      </label>
+                      <div class="input-group input-group-sm shadow-sm">
+                        <span class="input-group-text bg-light">
+                          <svg cIcon name="cilLockLocked" class="text-primary" aria-hidden="true"></svg>
+                        </span>
+                        <input id="profile-password-confirmation" type="password"
+                          class="form-control form-control-sm" formControlName="password_confirmation"
+                          autocomplete="new-password"
+                          [class.is-invalid]="profileForm.controls.password_confirmation.invalid
+                            && profileForm.controls.password_confirmation.touched
+                            || profileForm.hasError('passwordMismatch')
+                              && profileForm.controls.password_confirmation.touched">
+                      </div>
+                      @if (profileForm.controls.password_confirmation.touched
+                        && profileForm.controls.password_confirmation.hasError('required')) {
+                        <div class="invalid-feedback d-block">Confirma la nueva contraseña.</div>
+                      } @else if (profileForm.controls.password_confirmation.touched
+                        && profileForm.hasError('passwordMismatch')) {
+                        <div class="invalid-feedback d-block">Las contraseñas no coinciden.</div>
+                      }
+                    </div>
+                  </div>
+                </div>
+              </ng-template>
+            </c-accordion-item>
+          </c-accordion>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 border-top pt-3">
+            <small class="text-body-secondary">
+              @if (updatedAt) {
+                Última actualización: {{ updatedAt | date: 'dd/MM/yyyy HH:mm' }}
+              }
+            </small>
+            <div class="d-flex justify-content-end gap-2">
+              <a routerLink="/dashboard" class="btn btn-outline-secondary btn-sm">Cancelar</a>
+              <button type="submit" class="btn btn-primary btn-sm" [disabled]="isSubmitting">
+                @if (isSubmitting) {
+                  <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+                  Guardando...
+                } @else {
+                  <svg cIcon name="cilSave" class="me-1" aria-hidden="true"></svg>
+                  Guardar contraseña
+                }
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

@@ -6,6 +6,26 @@
 // custom tweaks for scrollbar styling (wip)
 @use "scrollbar";
 
+// Inventory codes and tags
+.inventory-code {
+  align-items: center;
+  background-color: var(--cui-tertiary-bg);
+  border: 1px solid var(--cui-border-color);
+  border-radius: var(--cui-border-radius-sm);
+  color: var(--cui-body-color);
+  display: inline-flex;
+  font-family: var(--cui-font-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+  font-size: 0.875em;
+  font-weight: 600;
+  line-height: 1.25;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0.125rem 0.5rem;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
  // custom calendar today cell color
 .calendar-cell.today {
   --cui-calendar-cell-today-color: var(--cui-info) !important;

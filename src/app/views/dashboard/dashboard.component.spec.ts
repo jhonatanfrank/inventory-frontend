@@ -1,60 +1,97 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-
+import { of, Subject } from 'rxjs';
 import { IconSetService } from '@coreui/icons-angular';
 import { iconSubset } from '../../icons/icon-subset';
+import { DashboardSummaryResponse } from '../../models/inventory-dashboard';
+import { InventoryDashboardService } from '../../services/inventory-dashboard.service';
 import { DashboardComponent } from './dashboard.component';
 
-const settle = () => new Promise((resolve) => setTimeout(resolve));
+const dashboardResponse: DashboardSummaryResponse = {
+  success: true,
+  message: 'Resumen del inventario obtenido.',
+  data: {
+    summary: {
+      equipment_total: 4,
+      equipment_available: 1,
+      equipment_assigned: 1,
+      equipment_in_maintenance: 1,
+      equipment_retired: 1,
+      equipment_lost: 0,
+      active_employees: 2,
+      active_categories: 1,
+      active_assignments: 1,
+    },
+    monthly_activity: [
+      { month: '2026-01', assignments: 2, returns: 1, equipment_registered: 3 },
+    ],
+    recent_assignments: [],
+    access: {
+      view_employees: true,
+      view_categories: true,
+      view_assignments: true,
+      create_assignments: true,
+    },
+  },
+};
 
 describe('DashboardComponent', () => {
   let component: DashboardComponent;
   let fixture: ComponentFixture<DashboardComponent>;
+  let dashboardService: { summary: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
+    dashboardService = { summary: vi.fn().mockReturnValue(of(dashboardResponse)) };
+
     await TestBed.configureTestingModule({
       imports: [DashboardComponent],
-      providers: [IconSetService, provideRouter([])]
+      providers: [
+        IconSetService,
+        provideRouter([]),
+        { provide: InventoryDashboardService, useValue: dashboardService },
+      ],
     }).compileComponents();
 
     TestBed.inject(IconSetService).icons = { ...iconSubset };
-
     fixture = TestBed.createComponent(DashboardComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  afterEach(settle);
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('loads the inventory summary and calculates status percentages', () => {
+    expect(component.dashboardData?.summary.equipment_total).toBe(4);
+    expect(component.equipmentStatusRows).toEqual([
+      { key: 'available', label: 'Disponible', count: 1, percentage: 25 },
+      { key: 'assigned', label: 'Asignado', count: 1, percentage: 25 },
+      { key: 'in_maintenance', label: 'En mantenimiento', count: 1, percentage: 25 },
+      { key: 'retired', label: 'Dado de baja', count: 1, percentage: 25 },
+      { key: 'lost', label: 'Perdido', count: 0, percentage: 0 },
+    ]);
   });
 
-  it('should initialise the main chart', () => {
-    expect(component.mainChart.type).toBe('line');
+  it('summarizes activity and requests a new range when selected', () => {
+    expect(component.recentActivityTotals).toEqual({
+      assignments: 2,
+      returns: 1,
+      equipmentRegistered: 3,
+    });
+
+    component.setActivityRange(6);
+
+    expect(dashboardService.summary).toHaveBeenLastCalledWith(6);
+    expect(component.activityMonths).toBe(6);
   });
 
-  it('should switch the traffic period', () => {
-    component.setTrafficPeriod('Year');
-    expect(component.trafficRadioGroup.value.trafficRadio).toBe('Year');
-  });
+  it('renders the summary when the HTTP response arrives asynchronously', async () => {
+    const response = new Subject<DashboardSummaryResponse>();
+    dashboardService.summary.mockReturnValueOnce(response.asObservable());
 
-  it('should ignore an empty chart ref', () => {
-    const chartRef = { options: {}, update: vi.fn(), stop: vi.fn() };
-    component.handleChartRef(chartRef);
-    component.handleChartRef(undefined);
-    expect(component.mainChartRef()).toBe(chartRef);
-  });
+    const asyncFixture = TestBed.createComponent(DashboardComponent);
+    asyncFixture.detectChanges();
+    response.next(dashboardResponse);
+    await asyncFixture.whenStable();
 
-  it('should restyle the chart when the colour scheme changes', async () => {
-    const chartRef = { options: {}, update: vi.fn(), stop: vi.fn() };
-    component.handleChartRef(chartRef);
-    await settle();
-    chartRef.update.mockClear();
-
-    document.documentElement.dispatchEvent(new Event('ColorSchemeChange'));
-    await settle();
-
-    expect(chartRef.update).toHaveBeenCalled();
+    expect(asyncFixture.nativeElement.textContent).toContain('4');
+    expect(asyncFixture.nativeElement.textContent).toContain('Movimientos del inventario');
   });
 });

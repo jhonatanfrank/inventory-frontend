@@ -3,7 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject, finalize, Observable, of, tap } from 'rxjs';
-import { ApiMessageResponse, AuthUser } from '../../../../models/auth';
+import {
+  ApiMessageResponse,
+  AuthUser,
+  ProfileUpdateResponse,
+  UpdateProfileRequest,
+} from '../../../../models/auth';
 
 @Injectable({
   providedIn: 'root',
@@ -94,5 +99,22 @@ export class AuthService {
         Authorization: `Bearer ${token}`
       }
     });
+  }
+
+  updateProfile(data: UpdateProfileRequest): Observable<ProfileUpdateResponse> {
+    const token = this.getToken();
+
+    return this.httpClient.patch<ProfileUpdateResponse>(`${URL_SERVICIOS}/auth/profile`, data, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/json',
+      },
+    }).pipe(
+      tap(response => {
+        if (response.data.access_token) {
+          localStorage.setItem(this.tokenKey, response.data.access_token);
+        }
+      })
+    );
   }
 }
