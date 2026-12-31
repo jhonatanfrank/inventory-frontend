@@ -15,7 +15,7 @@ import { ToastHostComponent } from './toast-host/toast-host.component';
   imports: [RouterOutlet, ToastHostComponent]
 })
 export class AppComponent implements OnInit {
-  title = 'CoreUI Angular Admin Template';
+  title = 'Soluciones | Sistema de Inventario';
 
   readonly #destroyRef: DestroyRef = inject(DestroyRef);
   readonly #activatedRoute: ActivatedRoute = inject(ActivatedRoute);

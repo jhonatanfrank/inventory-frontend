@@ -8,8 +8,10 @@
 >
   <c-sidebar-header class="border-bottom">
     <c-sidebar-brand [routerLink]="[]">
-      <svg [class]="{icon: false}" cIcon class="sidebar-brand-full" height="32" name="logo" title="CoreUI Logo"></svg>
-      <svg cIcon class="sidebar-brand-narrow" height="32" name="signet" title="CoreUI Logo"></svg>
+      <img class="sidebar-brand-full" src="./assets/images/logo2.png" alt="Soluciones Tecnología y Desarrollo"
+        style="width: 225px; height: auto;">
+      <img class="sidebar-brand-narrow" src="./assets/images/logo2.png" alt="Soluciones Tecnología y Desarrollo"
+        style="width: 32px; height: 32px; object-fit: cover; object-position: left center;">
     </c-sidebar-brand>
   </c-sidebar-header>
 
@@ -31,6 +33,7 @@
     [cShadowOnScroll]="'sm'"
     class="mb-4 d-print-none header header-sticky p-0 shadow-sm"
     position="sticky"
+    [userName]="currentUserName"
     sidebarId="sidebar1"
   />
   <!--app-body-->

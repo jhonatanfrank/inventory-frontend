@@ -116,9 +116,14 @@
                     </div>
                     <div class="col-12 col-md-6">
                       <label class="form-label fw-semibold" for="employee-dni">DNI</label>
-                      <input id="employee-dni" class="form-control form-control-sm" formControlName="dni"
-                        maxlength="20" autocomplete="off"
-                        [class.is-invalid]="employeeForm.controls.dni.invalid && employeeForm.controls.dni.touched">
+                      <div class="input-group input-group-sm shadow-sm">
+                        <span class="input-group-text bg-light">
+                          <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
+                        </span>
+                        <input id="employee-dni" class="form-control form-control-sm" formControlName="dni"
+                          maxlength="20" autocomplete="off"
+                          [class.is-invalid]="employeeForm.controls.dni.invalid && employeeForm.controls.dni.touched">
+                      </div>
                       @if (employeeForm.controls.dni.touched && employeeForm.controls.dni.hasError('maxlength')) {
                         <div class="invalid-feedback d-block">El DNI no puede superar 20 caracteres.</div>
                       }

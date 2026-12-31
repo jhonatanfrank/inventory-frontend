@@ -14,7 +14,7 @@ export const permissionGuard: CanActivateFn = (
 
   return authService.getUser().pipe(
     map(user => {
-      if (!requiredPermission || user.permissions.includes(requiredPermission)) {
+      if (!requiredPermission || user.is_super_admin || user.permissions.includes(requiredPermission)) {
         return true;
       } else {
         return router.createUrlTree(['/error-pages/403']);

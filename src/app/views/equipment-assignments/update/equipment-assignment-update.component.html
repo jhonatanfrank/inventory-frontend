@@ -76,9 +76,14 @@
                   <div class="row align-items-end g-3">
                     <div class="col-12 col-md-4">
                       <label class="form-label fw-semibold" for="assignment-update-date">Fecha y hora de entrega</label>
-                      <input id="assignment-update-date" type="datetime-local" class="form-control form-control-sm"
-                        formControlName="assigned_at"
-                        [class.is-invalid]="assignmentForm.controls.assigned_at.invalid && assignmentForm.controls.assigned_at.touched">
+                      <div class="input-group input-group-sm shadow-sm">
+                        <span class="input-group-text bg-light">
+                          <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
+                        </span>
+                        <input id="assignment-update-date" type="datetime-local" class="form-control form-control-sm"
+                          formControlName="assigned_at"
+                          [class.is-invalid]="assignmentForm.controls.assigned_at.invalid && assignmentForm.controls.assigned_at.touched">
+                      </div>
                       @if (assignmentForm.controls.assigned_at.touched
                         && assignmentForm.controls.assigned_at.hasError('required')) {
                         <div class="invalid-feedback">La fecha de entrega es obligatoria.</div>
@@ -87,19 +92,24 @@
 
                     <div class="col-12 col-md-8">
                       <label class="form-label fw-semibold" for="assignment-update-employee">Empleado que recibe</label>
-                      <select id="assignment-update-employee" class="form-select form-select-sm" formControlName="employee_id"
-                        [class.is-invalid]="assignmentForm.controls.employee_id.invalid && assignmentForm.controls.employee_id.touched">
-                        @if (assignment && !isCurrentEmployeeOnPage()) {
-                          <option [ngValue]="assignment.employee_id">
-                            {{ assignment.employee.name }} (actual)
-                          </option>
-                        }
-                        @for (employee of employees; track employee.id) {
-                          <option [ngValue]="employee.id">
-                            {{ employee.name }}{{ employee.employee_number ? ' · ' + employee.employee_number : '' }}
-                          </option>
-                        }
-                      </select>
+                      <div class="input-group input-group-sm shadow-sm">
+                        <span class="input-group-text bg-light">
+                          <svg cIcon name="cilUser" class="text-primary" aria-hidden="true"></svg>
+                        </span>
+                        <select id="assignment-update-employee" class="form-select form-select-sm" formControlName="employee_id"
+                          [class.is-invalid]="assignmentForm.controls.employee_id.invalid && assignmentForm.controls.employee_id.touched">
+                          @if (assignment && !isCurrentEmployeeOnPage()) {
+                            <option [ngValue]="assignment.employee_id">
+                              {{ assignment.employee.name }} (actual)
+                            </option>
+                          }
+                          @for (employee of employees; track employee.id) {
+                            <option [ngValue]="employee.id">
+                              {{ employee.name }}{{ employee.employee_number ? ' · ' + employee.employee_number : '' }}
+                            </option>
+                          }
+                        </select>
+                      </div>
                       @if (assignmentForm.controls.employee_id.touched
                         && assignmentForm.controls.employee_id.hasError('required')) {
                         <div class="invalid-feedback">Selecciona a quien recibirá el equipo.</div>
@@ -211,9 +221,14 @@
                   <label class="form-label fw-semibold" for="assignment-update-observation">
                     Observación de entrega
                   </label>
-                  <textarea id="assignment-update-observation" class="form-control form-control-sm" rows="3" maxlength="5000"
-                    formControlName="observation_handover"
-                    placeholder="Condición, daños u otra observación de entrega"></textarea>
+                  <div class="input-group input-group-sm shadow-sm">
+                    <span class="input-group-text bg-light align-items-start pt-2">
+                      <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
+                    </span>
+                    <textarea id="assignment-update-observation" class="form-control form-control-sm" rows="3" maxlength="5000"
+                      formControlName="observation_handover"
+                      placeholder="Condición, daños u otra observación de entrega"></textarea>
+                  </div>
                   @if (assignmentForm.controls.observation_handover.touched
                     && assignmentForm.controls.observation_handover.hasError('maxlength')) {
                     <div class="invalid-feedback d-block">Máximo 5000 caracteres.</div>

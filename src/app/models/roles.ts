@@ -1,12 +1,12 @@
 import { PermissionGroup } from "./permissions";
 
 export interface Role {
-  id?: number;
-  name?: string;
-  guard_name?: string;
-  permissions?: PermissionGroup[];
-  created_at?: string;
-  updated_at?: string;
+  id: number;
+  name: string;
+  guard_name: string;
+  permissions: PermissionGroup[];
+  created_at: string;
+  updated_at: string;
 }
 
 export interface RoleCreateUpdate {
@@ -51,7 +51,13 @@ export interface RolesAllResponse {
 export interface RoleCreateUpdateResponse {
   success: boolean;
   message: string;
-  data: RoleCreateUpdate;
+  data: Role;
+}
+
+export interface RoleDeleteResponse {
+  success: boolean;
+  message: string;
+  data: null;
 }
 
 export interface PaginationLink {

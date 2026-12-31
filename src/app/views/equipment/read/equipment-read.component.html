@@ -104,7 +104,7 @@
                     <label class="form-label fw-semibold" for="equipment-brand">Marca</label>
                     <div class="input-group input-group-sm shadow-sm">
                       <span class="input-group-text bg-light">
-                        <svg cIcon name="cilTask" class="text-primary" aria-hidden="true"></svg>
+                        <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
                       </span>
                       <input id="equipment-brand" class="form-control form-control-sm"
                         [value]="equipment.brand || 'No registrada'" disabled>
@@ -142,8 +142,13 @@
                   </div>
                   <div class="col-12">
                     <label class="form-label fw-semibold" for="equipment-notes">Observaciones</label>
-                    <textarea id="equipment-notes" class="form-control form-control-sm" rows="3"
-                      [value]="equipment.notes || 'Sin observaciones'" disabled></textarea>
+                    <div class="input-group input-group-sm shadow-sm">
+                      <span class="input-group-text bg-light align-items-start pt-2">
+                        <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
+                      </span>
+                      <textarea id="equipment-notes" class="form-control form-control-sm" rows="3"
+                        [value]="equipment.notes || 'Sin observaciones'" disabled></textarea>
+                    </div>
                   </div>
                 </div>
               </div>

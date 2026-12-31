@@ -15,6 +15,7 @@ export interface AuthUser {
   created_at: string;
   updated_at: string;
   role: string;
+  is_super_admin: boolean;
   permissions: string[];
 }
 

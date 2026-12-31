@@ -55,7 +55,11 @@
                   </td>
                   <td class="py-2" [class.border-bottom-0]="last">
                     <div class="fw-semibold">{{ employee.name }}</div>
-                    <small class="text-body-secondary">{{ employee.employee_number || 'Sin código' }}</small>
+                    @if (employee.employee_number) {
+                      <span class="inventory-code">{{ employee.employee_number }}</span>
+                    } @else {
+                      <small class="text-body-secondary">Sin código</small>
+                    }
                   </td>
                   <td class="py-2 small" [class.border-bottom-0]="last">
                     {{ employee.email || 'Sin correo' }}
@@ -67,7 +71,7 @@
                     <div class="btn-group btn-group-sm" role="group" [attr.aria-label]="'Acciones para ' + employee.name">
                       @if (canReadEmployees$ | async) {
                         <a
-                          [routerLink]="['/employees', employee.id]"
+                          [routerLink]="['/employees/read', employee.id]"
                           [queryParams]="pagination && pagination.current_page > 1 ? { page: pagination.current_page } : {}"
                           class="btn btn-outline-secondary px-2 py-1"
                           [attr.aria-label]="'Ver empleado ' + employee.name"

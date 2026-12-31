@@ -61,12 +61,14 @@
                     <div class="fw-semibold text-truncate" [title]="assignment.employee.name">
                       {{ assignment.employee.name }}
                     </div>
-                    <small class="text-body-secondary">
-                      {{ assignment.employee.employee_number || 'Sin código' }}
-                    </small>
+                    @if (assignment.employee.employee_number) {
+                      <span class="inventory-code">{{ assignment.employee.employee_number }}</span>
+                    } @else {
+                      <small class="text-body-secondary">Sin código</small>
+                    }
                   </td>
                   <td class="py-2 text-center" [class.border-bottom-0]="last">
-                    <span class="badge bg-light text-dark border fw-semibold font-monospace px-2 py-1">
+                    <span class="inventory-code">
                       {{ assignment.equipment?.asset_tag || 'Equipo eliminado' }}
                     </span>
                     <small class="text-body-secondary text-truncate d-block"

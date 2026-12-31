@@ -212,8 +212,13 @@
                         </div>
                         <div class="col-12">
                           <label class="form-label fw-semibold">Observación de entrega</label>
-                          <textarea class="form-control form-control-sm" rows="3"
-                            [value]="assignment.observation_handover || 'Sin observaciones'" disabled></textarea>
+                          <div class="input-group input-group-sm shadow-sm">
+                            <span class="input-group-text bg-light align-items-start pt-2">
+                              <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
+                            </span>
+                            <textarea class="form-control form-control-sm" rows="3"
+                              [value]="assignment.observation_handover || 'Sin observaciones'" disabled></textarea>
+                          </div>
                         </div>
                         @if (assignment.returned_at) {
                           <div class="col-12">
@@ -228,8 +233,13 @@
                           </div>
                           <div class="col-12">
                             <label class="form-label fw-semibold">Observación de devolución</label>
-                            <textarea class="form-control form-control-sm" rows="3"
-                              [value]="assignment.observation_return || 'Sin observaciones'" disabled></textarea>
+                            <div class="input-group input-group-sm shadow-sm">
+                              <span class="input-group-text bg-light align-items-start pt-2">
+                                <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
+                              </span>
+                              <textarea class="form-control form-control-sm" rows="3"
+                                [value]="assignment.observation_return || 'Sin observaciones'" disabled></textarea>
+                            </div>
                           </div>
                         }
                       </div>

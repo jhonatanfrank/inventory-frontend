@@ -3,7 +3,6 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 import { NgScrollbar } from 'ngx-scrollbar';
 import { NgScrollHoverVisibility } from 'ngx-scrollbar/addons';
 
-import { IconDirective } from '@coreui/icons-angular';
 import {
   ContainerComponent,
   ShadowOnScrollDirective,
@@ -19,6 +18,7 @@ import {
 import { DefaultFooterComponent, DefaultHeaderComponent } from './';
 import { CustomNavData, navItems } from './_nav';
 import { AuthService } from 'src/app/views/authentication/login/service/auth.service';
+import { AuthUser } from 'src/app/models/auth';
 
 function isOverflown(element: HTMLElement) {
   return (
@@ -42,7 +42,6 @@ function isOverflown(element: HTMLElement) {
     ContainerComponent,
     DefaultFooterComponent,
     DefaultHeaderComponent,
-    IconDirective,
     NgScrollbar,
     NgScrollHoverVisibility,
     RouterOutlet,
@@ -52,6 +51,8 @@ function isOverflown(element: HTMLElement) {
 })
 export class DefaultLayoutComponent {
   public navItems: CustomNavData[] = [];
+  public currentUserName = '';
+  private currentUser: AuthUser | null = null;
 
   constructor(
     private authService: AuthService,
@@ -60,15 +61,24 @@ export class DefaultLayoutComponent {
 
   ngOnInit() {
     this.authService.getUser().subscribe(user => {
-      this.authService.setUserPermissions(user.permissions);
+      this.currentUser = user;
+      this.currentUserName = user.name;
+      this.authService.setUserPermissions(user.permissions, user.is_super_admin);
       this.navItems = this.filterNavItems(navItems);
       this.changeDetectorRef.markForCheck();
     });
   }
 
   private filterNavItems(items: CustomNavData[]): CustomNavData[] {
-    return items
-      .filter(item => !item.permission || this.authService.hasPermission(item.permission))
+    const visibleItems = items
+      .filter(item => {
+        if (!item.permission) {
+          return true;
+        }
+
+        const user = this.currentUser;
+        return user?.is_super_admin || this.authService.hasPermission(item.permission);
+      })
       .map(item => {
         const children = item.children ? this.filterNavItems(item.children) : undefined;
 
@@ -78,5 +88,9 @@ export class DefaultLayoutComponent {
         };
       })
       .filter(item => !item.children || item.children.length > 0);
+
+    return visibleItems.filter((item, index) =>
+      !item.title || (visibleItems[index + 1] !== undefined && !visibleItems[index + 1].title)
+    );
   }
 }

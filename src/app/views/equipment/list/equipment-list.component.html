@@ -96,7 +96,7 @@
                     <div class="btn-group btn-group-sm flex-nowrap" role="group" [attr.aria-label]="'Acciones para ' + item.asset_tag">
                       @if (canReadEquipment$ | async) {
                         <a
-                          [routerLink]="['/equipment', item.id]"
+                          [routerLink]="['/equipment/read', item.id]"
                           [queryParams]="pagination && pagination.current_page > 1 ? { page: pagination.current_page } : {}"
                           class="btn btn-outline-secondary px-2 py-1"
                           [attr.aria-label]="'Ver equipo ' + item.asset_tag"

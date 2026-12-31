@@ -79,31 +79,41 @@
                   <div class="row align-items-end g-3 mb-3">
                     <div class="col-12 col-md-4">
                       <label class="form-label fw-semibold" for="assignment-date">Fecha y hora de entrega</label>
-                      <input id="assignment-date" type="datetime-local" class="form-control form-control-sm"
-                        formControlName="assigned_at"
-                        [class.is-invalid]="assignmentForm.controls.assigned_at.invalid && assignmentForm.controls.assigned_at.touched">
+                      <div class="input-group input-group-sm shadow-sm">
+                        <span class="input-group-text bg-light">
+                          <svg cIcon name="cilCalendar" class="text-primary" aria-hidden="true"></svg>
+                        </span>
+                        <input id="assignment-date" type="datetime-local" class="form-control form-control-sm"
+                          formControlName="assigned_at"
+                          [class.is-invalid]="assignmentForm.controls.assigned_at.invalid && assignmentForm.controls.assigned_at.touched">
+                      </div>
                       @if (assignmentForm.controls.assigned_at.touched && assignmentForm.controls.assigned_at.hasError('required')) {
                         <div class="invalid-feedback">La fecha de entrega es obligatoria.</div>
                       }
                     </div>
                     <div class="col-12 col-md-8">
                       <label class="form-label fw-semibold" for="assignment-employee">Empleado</label>
-                      <select id="assignment-employee" class="form-select form-select-sm" formControlName="employee_id"
-                        [class.is-invalid]="assignmentForm.controls.employee_id.invalid && assignmentForm.controls.employee_id.touched"
-                        (change)="selectEmployee()">
-                        <option [ngValue]="null" disabled>Selecciona un empleado activo</option>
-                        @if (selectedEmployee && !isEmployeeOnCurrentPage()) {
-                          <option [ngValue]="selectedEmployee.id">
-                            {{ selectedEmployee.name }}{{ selectedEmployee.employee_number ? ' · ' + selectedEmployee.employee_number : '' }}
-                            (seleccionado)
-                          </option>
-                        }
-                        @for (employee of employees; track employee.id) {
-                          <option [ngValue]="employee.id">
-                            {{ employee.name }}{{ employee.employee_number ? ' · ' + employee.employee_number : '' }}
-                          </option>
-                        }
-                      </select>
+                      <div class="input-group input-group-sm shadow-sm">
+                        <span class="input-group-text bg-light">
+                          <svg cIcon name="cilUser" class="text-primary" aria-hidden="true"></svg>
+                        </span>
+                        <select id="assignment-employee" class="form-select form-select-sm" formControlName="employee_id"
+                          [class.is-invalid]="assignmentForm.controls.employee_id.invalid && assignmentForm.controls.employee_id.touched"
+                          (change)="selectEmployee()">
+                          <option [ngValue]="null" disabled>Selecciona un empleado activo</option>
+                          @if (selectedEmployee && !isEmployeeOnCurrentPage()) {
+                            <option [ngValue]="selectedEmployee.id">
+                              {{ selectedEmployee.name }}{{ selectedEmployee.employee_number ? ' · ' + selectedEmployee.employee_number : '' }}
+                              (seleccionado)
+                            </option>
+                          }
+                          @for (employee of employees; track employee.id) {
+                            <option [ngValue]="employee.id">
+                              {{ employee.name }}{{ employee.employee_number ? ' · ' + employee.employee_number : '' }}
+                            </option>
+                          }
+                        </select>
+                      </div>
                       @if (assignmentForm.controls.employee_id.touched && assignmentForm.controls.employee_id.hasError('required')) {
                         <div class="invalid-feedback">Selecciona al empleado que recibirá los equipos.</div>
                       }
@@ -229,11 +239,16 @@
                                   {{ equipment.asset_tag }} — {{ equipmentDescription(equipment) }}
                                 </label>
                               </div>
-                              <textarea class="form-control form-control-sm" rows="2" maxlength="5000"
-                                [id]="'assignment-equipment-observation-' + equipment.id"
-                                [value]="equipmentObservations.get(equipment.id) ?? ''"
-                                (input)="setEquipmentObservation(equipment.id, $event)"
-                                placeholder="Opcional: condición, daños u otra observación de entrega"></textarea>
+                              <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-light align-items-start pt-2">
+                                  <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
+                                </span>
+                                <textarea class="form-control form-control-sm" rows="2" maxlength="5000"
+                                  [id]="'assignment-equipment-observation-' + equipment.id"
+                                  [value]="equipmentObservations.get(equipment.id) ?? ''"
+                                  (input)="setEquipmentObservation(equipment.id, $event)"
+                                  placeholder="Opcional: condición, daños u otra observación de entrega"></textarea>
+                              </div>
                               <small class="text-body-secondary">Opcional. Máximo 5000 caracteres.</small>
                             </div>
                           </div>

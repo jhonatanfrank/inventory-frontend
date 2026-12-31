@@ -1,0 +1,155 @@
+<div class="container-fluid mt-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <h3 class="fw-bold mb-1">
+        <svg cIcon name="cilShieldAlt" class="text-primary me-2" aria-hidden="true"></svg>
+        {{ isEditing ? 'Editar rol' : 'Crear rol' }}
+      </h3>
+      <small class="text-body-secondary">
+        {{ isEditing ? 'Actualiza el nombre y los permisos asignados' : 'Define un rol y configura sus permisos' }}
+      </small>
+    </div>
+    <a class="btn btn-outline-secondary btn-sm" routerLink="/roles/list">
+      <svg cIcon name="cilChevronLeft" class="me-1" aria-hidden="true"></svg>
+      Volver
+    </a>
+  </div>
+
+  @if (errorMessage) {
+    <app-error-alert [message]="errorMessage" />
+  }
+
+  @if (isLoading) {
+    <app-loading-spinner message="Cargando permisos..." />
+  } @else {
+    <div class="card border-0 shadow-sm rounded-3 mb-4">
+      <div class="card-header bg-body border-bottom">
+        <ul class="nav nav-underline align-items-center"
+          style="--cui-nav-underline-link-active-color: var(--cui-primary);">
+          <li class="nav-item">
+            <span class="nav-link active">
+              <svg cIcon name="cilNotes" class="me-1" aria-hidden="true"></svg>
+              Información
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card-body p-3 p-md-4">
+        <form [formGroup]="roleForm" (ngSubmit)="save()" novalidate>
+          <c-accordion class="rounded-2 mb-3"
+            style="--cui-accordion-active-color: var(--cui-body-color); --cui-accordion-active-bg: var(--cui-body-bg); --cui-accordion-btn-active-icon: var(--cui-accordion-btn-icon);">
+            <c-accordion-item #generalItem="cAccordionItem" [visible]="true">
+              <ng-template cTemplateId="accordionHeaderTemplate">
+                <button type="button" cAccordionButton class="small py-2 px-3"
+                  [collapsed]="!generalItem.visible" (click)="generalItem.toggleItem()">
+                  <svg cIcon name="cilShieldAlt" class="me-2 text-primary" aria-hidden="true"></svg>
+                  Datos generales
+                </button>
+              </ng-template>
+              <ng-template cTemplateId="accordionBodyTemplate">
+                <div class="accordion-body small py-2 px-3">
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label class="form-label fw-semibold" for="role-name">Nombre del rol</label>
+                      <div class="input-group input-group-sm shadow-sm">
+                        <span class="input-group-text bg-light">
+                          <svg cIcon name="cilShieldAlt" class="text-primary" aria-hidden="true"></svg>
+                        </span>
+                        <input id="role-name" type="text" class="form-control form-control-sm"
+                          formControlName="name" placeholder="Ejemplo: Supervisor de inventario"
+                          [class.is-invalid]="roleForm.controls.name.invalid && roleForm.controls.name.touched">
+                      </div>
+                      @if (roleForm.controls.name.touched && roleForm.controls.name.hasError('required')) {
+                        <div class="invalid-feedback d-block">El nombre del rol es obligatorio.</div>
+                      } @else if (roleForm.controls.name.touched && roleForm.controls.name.hasError('pattern')) {
+                        <div class="invalid-feedback d-block">El nombre no puede contener solo espacios.</div>
+                      } @else if (roleForm.controls.name.touched && roleForm.controls.name.hasError('maxlength')) {
+                        <div class="invalid-feedback d-block">El nombre no puede superar los 255 caracteres.</div>
+                      }
+                    </div>
+                  </div>
+                </div>
+              </ng-template>
+            </c-accordion-item>
+          </c-accordion>
+
+          <c-accordion class="rounded-2"
+            style="--cui-accordion-active-color: var(--cui-body-color); --cui-accordion-active-bg: var(--cui-body-bg); --cui-accordion-btn-active-icon: var(--cui-accordion-btn-icon);">
+            <c-accordion-item #permissionsItem="cAccordionItem" [visible]="true">
+              <ng-template cTemplateId="accordionHeaderTemplate">
+                <button type="button" cAccordionButton class="small py-2 px-3"
+                  [collapsed]="!permissionsItem.visible" (click)="permissionsItem.toggleItem()">
+                  <svg cIcon name="cilLockLocked" class="me-2 text-primary" aria-hidden="true"></svg>
+                  Permisos por módulo
+                  <span class="badge rounded-2 px-2 py-1 text-white bg-primary ms-2">
+                    {{ selectedPermissionCount }} seleccionados
+                  </span>
+                </button>
+              </ng-template>
+              <ng-template cTemplateId="accordionBodyTemplate">
+                <div class="accordion-body small py-2 px-3">
+                  @if (permissionGroups.length === 0) {
+                    <p class="text-body-secondary mb-0">No hay permisos disponibles para asignar.</p>
+                  } @else {
+                    <div class="row g-3">
+                      @for (group of permissionGroups; track group.module) {
+                        <div class="col-12 col-md-6">
+                          <div class="card h-100 border">
+                            <div class="card-header bg-body-tertiary d-flex justify-content-between align-items-center gap-2 py-2">
+                              <span class="fw-semibold text-primary">{{ group.module }}</span>
+                              <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none"
+                                (click)="toggleModule(group)"
+                                [attr.aria-label]="'Seleccionar o quitar todos los permisos de ' + group.module">
+                                {{ isModuleSelected(group) ? 'Quitar todos' : 'Seleccionar todos' }}
+                              </button>
+                            </div>
+                            <div class="card-body py-2 px-3">
+                              @for (permission of group.permissions; track permission.name) {
+                                <label class="d-flex align-items-center gap-2 py-1">
+                                  <input class="form-check-input flex-shrink-0" type="checkbox"
+                                    [checked]="isPermissionSelected(permission.name)"
+                                    (change)="togglePermission(permission.name, permissionCheckbox.checked)"
+                                    #permissionCheckbox>
+                                  <span class="d-flex align-items-center flex-wrap gap-2">
+                                    <span class="fw-semibold role-permission-name">{{ permission.display_name }}</span>
+                                    <span class="inventory-code role-permission-code" [title]="permission.name">{{ permission.name }}</span>
+                                  </span>
+                                </label>
+                              }
+                            </div>
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              </ng-template>
+            </c-accordion-item>
+          </c-accordion>
+
+          <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+            @if (!isEditing) {
+              <button type="button" class="btn btn-outline-secondary btn-sm"
+                [disabled]="isSubmitting" (click)="clearForm()">
+                <svg cIcon name="cilTrash" class="me-1" aria-hidden="true"></svg>
+                Limpiar
+              </button>
+            }
+            <a routerLink="/roles/list" class="btn btn-outline-secondary btn-sm"
+              [class.disabled]="isSubmitting">Cancelar</a>
+            <button type="submit" class="btn btn-primary btn-sm" [disabled]="isSubmitting">
+              @if (isSubmitting) {
+                <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+                Guardando...
+              } @else {
+                <svg cIcon name="cilSave" class="me-1" aria-hidden="true"></svg>
+                {{ isEditing ? 'Guardar cambios' : 'Crear rol' }}
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

@@ -24,6 +24,8 @@ export class AuthService {
 
   private permissionsSubject = new BehaviorSubject<string[]>([]);
   public permissions$ = this.permissionsSubject.asObservable();
+  private superAdminSubject = new BehaviorSubject<boolean>(false);
+  public isSuperAdmin$ = this.superAdminSubject.asObservable();
 
   constructor(private httpClient: HttpClient, private router: Router) { }
 
@@ -53,6 +55,7 @@ export class AuthService {
         localStorage.removeItem('user_id');
         this.permissions = [];
         this.permissionsSubject.next([]);
+        this.superAdminSubject.next(false);
         void this.router.navigate(['/login']);
       })
     );
@@ -65,9 +68,10 @@ export class AuthService {
     });
   }
 
-  setUserPermissions(perms: string[]) {
+  setUserPermissions(perms: string[], isSuperAdmin = false) {
     // console.log('Seteando permisos:', perms);
     this.permissionsSubject.next(perms);
+    this.superAdminSubject.next(isSuperAdmin);
   }
 
   hasPermission(permission: string): boolean {

@@ -1,0 +1,10 @@
+<app-delete-confirmation-modal
+  [visible]="role !== null"
+  title="Eliminar rol"
+  actionVerb="eliminar"
+  itemLabel="el rol"
+  [itemName]="role?.name ?? ''"
+  message="Esta acción no se puede deshacer. Los roles asignados a usuarios no podrán eliminarse."
+  [isBusy]="isDeletingRole"
+  (confirmed)="deleteRole()"
+  (cancelled)="cancelled.emit()" />

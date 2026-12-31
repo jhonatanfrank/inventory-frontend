@@ -6,9 +6,11 @@
           <svg cIcon name="cilUser" class="text-primary me-2" aria-hidden="true"></svg>
           {{ employee.name }}
         </h3>
-        <small class="text-body-secondary">
-          {{ employee.employee_number || 'Sin código de empleado' }}
-        </small>
+        @if (employee.employee_number) {
+          <span class="inventory-code">{{ employee.employee_number }}</span>
+        } @else {
+          <small class="text-body-secondary">Sin código de empleado</small>
+        }
       </div>
       <a class="btn btn-outline-secondary btn-sm" routerLink="/employees/list" queryParamsHandling="preserve">
         <svg cIcon name="cilChevronLeft" class="me-1" aria-hidden="true"></svg>
@@ -90,7 +92,12 @@
                   </div>
                   <div class="col-12 col-md-6">
                     <label class="form-label fw-semibold" for="employee-dni">DNI</label>
-                    <input id="employee-dni" class="form-control form-control-sm" [value]="employee.dni || 'No registrado'" disabled>
+                    <div class="input-group input-group-sm shadow-sm">
+                      <span class="input-group-text bg-light">
+                        <svg cIcon name="cilNotes" class="text-primary" aria-hidden="true"></svg>
+                      </span>
+                      <input id="employee-dni" class="form-control form-control-sm" [value]="employee.dni || 'No registrado'" disabled>
+                    </div>
                   </div>
                 </div>
               </div>

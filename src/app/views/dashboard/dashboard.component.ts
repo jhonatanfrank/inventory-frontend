@@ -107,6 +107,19 @@ export class DashboardComponent implements OnInit {
     );
   }
 
+  get availablePercentage(): number {
+    const summary = this.dashboardData?.summary;
+    if (!summary || summary.equipment_total === 0) {
+      return 0;
+    }
+
+    return Math.round((summary.equipment_available / summary.equipment_total) * 100);
+  }
+
+  get hasAvailabilityAlert(): boolean {
+    return this.availablePercentage < 20;
+  }
+
   get equipmentStatusRows(): EquipmentStatusRow[] {
     const summary = this.dashboardData?.summary;
     if (!summary) {

@@ -23,8 +23,9 @@ import { ToastService } from '../../../services/toast.service';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
+  styleUrls: ['./login.component.scss'],
   host: {
-    class: 'bg-body-tertiary min-vh-100 d-flex flex-row align-items-center'
+    class: 'min-vh-100 d-flex flex-row align-items-center'
   },
   imports: [
     ButtonDirective,
@@ -46,8 +47,8 @@ import { ToastService } from '../../../services/toast.service';
 })
 export class LoginComponent implements OnInit {
 
-  user: string = 'frank_mch97@hotmail.com';
-  password: string = '@Frank123123';
+  user: string = 'superadmin@example.com';
+  password: string = '@ContraseñaSuperSegura123###';
   passwordVisible: boolean = false;
   isLoading: boolean = false;
 

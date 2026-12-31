@@ -1,0 +1,133 @@
+<div class="container-fluid py-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+    <div>
+      <h3 class="fw-bold mb-0">Roles y permisos</h3>
+      <small class="text-body-secondary">
+        @if (pagination && !isLoading) {
+          Total: <strong>{{ pagination.total }}</strong> registros
+        } @else {
+          Administra los accesos de los usuarios
+        }
+      </small>
+    </div>
+    @if (canCreateRoles$ | async) {
+      <a routerLink="/roles/create" class="btn btn-primary btn-sm fw-medium">
+        <svg cIcon name="cilPlus" class="me-1" aria-hidden="true"></svg>
+        Nuevo rol
+      </a>
+    }
+  </div>
+
+  @if (errorMessage) {
+    <app-error-alert [message]="errorMessage" />
+  }
+
+  <div class="card border-0 shadow-sm rounded-3">
+    <div class="card-body p-3 p-md-4">
+      @if (isLoading) {
+        <app-loading-spinner message="Cargando roles..." />
+      } @else if (roles.length === 0) {
+        <div class="py-5 text-center">
+          <p class="fw-semibold mb-1">No hay roles registrados</p>
+          <p class="small text-body-secondary mb-3">
+            Crea un rol y asígnale permisos según las responsabilidades de cada usuario.
+          </p>
+          @if (canCreateRoles$ | async) {
+            <a routerLink="/roles/create" class="btn btn-outline-primary btn-sm">Crear rol</a>
+          }
+        </div>
+      } @else {
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr class="text-body-secondary small text-uppercase border-bottom">
+                <th scope="col" class="py-2 text-center" style="width: 5%;">#</th>
+                <th scope="col" class="py-2" style="width: 17%;">Nombre del rol</th>
+                <th scope="col" class="py-2">Permisos</th>
+                <th scope="col" class="py-2 text-center text-nowrap">Creado</th>
+                <th scope="col" class="py-2 text-center text-nowrap">Actualizado</th>
+                <th scope="col" class="py-2 text-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (role of roles; track role.id; let i = $index; let last = $last) {
+                <tr>
+                  <td class="py-2 text-center fw-bold small" [class.border-bottom-0]="last">
+                    {{ ((pagination?.current_page ?? 1) - 1) * (pagination?.per_page ?? roles.length) + i + 1 }}
+                  </td>
+                  <td class="py-2 role-list-name" [class.border-bottom-0]="last">{{ role.name }}</td>
+                  <td class="py-2 role-list-permissions" [class.border-bottom-0]="last">
+                    @if (role.permissions.length === 0) {
+                      <span class="text-body-secondary">Sin permisos asignados</span>
+                    } @else {
+                      <div class="d-flex flex-wrap align-items-center role-list-modules">
+                        @for (group of role.permissions; track group.module) {
+                          <span class="role-list-module">
+                            {{ group.module }}
+                            <span class="role-list-count">{{ group.permissions.length }}</span>
+                          </span>
+                        }
+                      </div>
+                    }
+                  </td>
+                  <td class="py-2 text-center role-list-date text-nowrap" [class.border-bottom-0]="last">
+                    {{ role.created_at | date: 'dd/MM/yy HH:mm' }}
+                  </td>
+                  <td class="py-2 text-center role-list-date text-nowrap" [class.border-bottom-0]="last">
+                    {{ role.updated_at | date: 'dd/MM/yy HH:mm' }}
+                  </td>
+                  <td class="py-2 text-center" [class.border-bottom-0]="last">
+                    <div class="btn-group btn-group-sm" role="group" [attr.aria-label]="'Acciones para ' + role.name">
+                      @if (canReadRoles$ | async) {
+                        <a [routerLink]="['/roles/read', role.id]" class="btn btn-outline-secondary px-2 py-1"
+                          [attr.aria-label]="'Ver rol ' + role.name" title="Ver detalle">
+                          <svg cIcon name="eye" size="sm" aria-hidden="true"></svg>
+                        </a>
+                      }
+                      @if (canUpdateRoles$ | async) {
+                        <a [routerLink]="['/roles/update', role.id]" class="btn btn-outline-primary px-2 py-1"
+                          [attr.aria-label]="'Editar rol ' + role.name" title="Editar rol">
+                          <svg cIcon name="cilPencil" size="sm" aria-hidden="true"></svg>
+                        </a>
+                      }
+                      @if ((canDeleteRoles$ | async) && role.name !== 'Super-Admin') {
+                        <button type="button" class="btn btn-outline-danger px-2 py-1"
+                          [attr.aria-label]="'Eliminar rol ' + role.name" title="Eliminar rol"
+                          [disabled]="isDeletingRole" (click)="openDeleteModal(role)">
+                          <svg cIcon name="cilTrash" size="sm" aria-hidden="true"></svg>
+                        </button>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        @if (pagination) {
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-3 mt-2 border-top">
+            <span class="small text-body-secondary">
+              Página <strong>{{ pagination.current_page }}</strong> de <strong>{{ pagination.last_page }}</strong>
+              · {{ pagination.total }} registros
+            </span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Paginación">
+              <button class="btn btn-outline-secondary" type="button"
+                [disabled]="pagination.current_page <= 1 || isLoading"
+                (click)="goToPage(pagination.current_page - 1)">Anterior</button>
+              <button class="btn btn-outline-secondary" type="button"
+                [disabled]="pagination.current_page >= pagination.last_page || isLoading"
+                (click)="goToPage(pagination.current_page + 1)">Siguiente</button>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </div>
+
+  <app-role-delete
+    [role]="rolePendingDelete"
+    (deletingChange)="isDeletingRole = $event"
+    (deleted)="handleRoleDeleted()"
+    (cancelled)="closeDeleteModal()" />
+</div>

@@ -94,7 +94,7 @@
                 <div class="btn-group btn-group-sm" role="group"
                   [attr.aria-label]="'Acciones para ' + category.name">
                   @if (canReadCategories$ | async) {
-                  <a [routerLink]="['/equipment-categories', category.id]"
+                  <a [routerLink]="['/equipment-categories/read', category.id]"
                     [queryParams]="pagination && pagination.current_page > 1 ? { page: pagination.current_page } : {}"
                     class="btn btn-outline-secondary px-2 py-1"
                     [attr.aria-label]="'Ver categoría ' + category.name" title="Ver detalle">

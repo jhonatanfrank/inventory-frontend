@@ -14,7 +14,7 @@ export const routes: Routes = [
     loadComponent: () => import('./layout').then(m => m.DefaultLayoutComponent),
     canActivate: [authGuard],
     data: {
-      title: 'Home'
+      title: 'Inicio'
     },
     children: [
       {
@@ -47,6 +47,11 @@ export const routes: Routes = [
         path: 'equipment-assignments',
         loadChildren: () =>
           import('./views/equipment-assignments/routes').then((m) => m.routes),
+      },
+      {
+        path: 'roles',
+        loadChildren: () =>
+          import('./views/roles/routes').then((m) => m.routes),
       },
     ]
   },

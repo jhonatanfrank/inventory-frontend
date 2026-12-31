@@ -1,49 +1,59 @@
-<c-container>
+<c-container class="login-container">
   <c-row class="justify-content-center">
-    <c-col lg="6" md="8" xl="5">
-      <div class="d-flex flex-column gap-4">
-        <div class="text-center">
-          <svg [class]="{ icon: false }" cIcon height="48" name="logo" title="CoreUI Logo"></svg>
+    <c-col xs="12" md="8" lg="6" xl="5">
+      <div class="login-shell">
+        <div class="login-brand">
+          <img class="login-logo" src="assets/images/logo.png" alt="Soluciones Tecnología y Desarrollo">
         </div>
-        <c-card class="p-4">
-          <c-card-body class="d-flex flex-column gap-4">
-            <div class="d-flex flex-column align-items-center gap-3">
-              <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary p-3">
-                <svg cIcon name="cilLockLocked" width="24" height="24" aria-hidden="true"></svg>
+        <c-card class="login-card">
+          <c-card-body class="login-card-body">
+            <header class="login-heading">
+              <span class="login-lock">
+                <svg cIcon name="cilLockLocked" width="22" height="22" aria-hidden="true"></svg>
               </span>
-              <h2 class="h5 text-center mb-0">Inicia sesión en tu cuenta</h2>
-            </div>
-            <form #loginForm="ngForm" (ngSubmit)="login()" cForm cRow class="gy-3 needs-validation"
+              <h1 class="h4 mb-1">Inicia sesión</h1>
+              <p class="text-body-secondary mb-0">Accede al sistema de inventario</p>
+            </header>
+            <form #loginForm="ngForm" (ngSubmit)="login()" cForm cRow class="login-form gy-3 needs-validation"
               novalidate autocomplete="off">
-              <c-col xs="12">
-                <label cLabel class="small" for="email">Correo electrónico</label>
-                <input [(ngModel)]="user" id="email" type="email" class="form-control form-control-sm"
-                  [ngClass]="{ 'is-invalid': emailRef.invalid && emailRef.touched }" name="email" required email
-                  #emailRef="ngModel">
+              <c-col xs="12" class="login-field">
+                <label cLabel class="form-label small fw-semibold" for="email">Correo electrónico</label>
+                <c-input-group sizing="sm" class="login-input-group">
+                  <span cInputGroupText class="login-input-icon">
+                    <svg cIcon name="cilEnvelopeClosed" aria-hidden="true"></svg>
+                  </span>
+                  <input [(ngModel)]="user" id="email" type="email" class="form-control"
+                    [ngClass]="{ 'is-invalid': emailRef.invalid && emailRef.touched }" name="email" required email
+                    autocomplete="email" #emailRef="ngModel">
+                </c-input-group>
                 <div class="invalid-feedback" *ngIf="emailRef.invalid && emailRef.touched">
                   El correo electrónico no es válido
                 </div>
               </c-col>
-              <c-col xs="12">
-                <div class="d-flex justify-content-between small">
-                  <label cLabel class="small" for="password">Contraseña</label>
+              <c-col xs="12" class="login-field">
+                <div class="d-flex justify-content-between">
+                  <label cLabel class="form-label small fw-semibold" for="password">Contraseña</label>
                   <!-- <a routerLink="/authentication/password/reset">Olvidé mi contraseña</a> -->
                 </div>
-                <c-input-group sizing="sm">
-                  <input [(ngModel)]="password" id="password" [type]="passwordVisible ? 'text' : 'password'" class="form-control form-control-sm"
+                <c-input-group sizing="sm" class="login-input-group">
+                  <span cInputGroupText class="login-input-icon">
+                    <svg cIcon name="cilLockLocked" aria-hidden="true"></svg>
+                  </span>
+                  <input [(ngModel)]="password" id="password" [type]="passwordVisible ? 'text' : 'password'" class="form-control"
                     [ngClass]="{ 'is-invalid': passRef.invalid && passRef.touched }" name="password" required
                     minlength="1" #passRef="ngModel">
-                  <span cInputGroupText>
+                  <span cInputGroupText class="login-password-action">
                     <button cButton [cTooltip]="passwordVisible ? 'Ocultar contraseña' : 'Mostrar contraseña'"
                       class="p-0 link-secondary" color="link" size="sm" type="button"
+                      [attr.aria-label]="passwordVisible ? 'Ocultar contraseña' : 'Mostrar contraseña'"
                       (click)="passwordVisible = !passwordVisible">
                       <svg cIcon name="eye" size="sm"></svg>
                     </button>
                   </span>
-                  <div class="invalid-feedback" *ngIf="passRef.invalid && passRef.touched">
-                    La contraseña es obligatoria
-                  </div>
                 </c-input-group>
+                <div class="invalid-feedback" *ngIf="passRef.invalid && passRef.touched">
+                  La contraseña es obligatoria
+                </div>
               </c-col>
               <!--
               <c-col xs="12">
@@ -53,8 +63,10 @@
                 </c-form-check>
               </c-col>
               -->
-              <c-col xs="12">
-                <button cButton class="w-100" color="primary" size="sm" type="submit">Iniciar sesión</button>
+              <c-col xs="12" class="pt-1">
+                <button cButton class="w-100 login-submit" color="primary" size="sm" type="submit" [disabled]="isLoading">
+                  {{ isLoading ? 'Cargando...' : 'Iniciar sesión' }}
+                </button>
               </c-col>
             </form>
             <!--

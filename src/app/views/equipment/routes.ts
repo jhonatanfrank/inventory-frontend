@@ -44,7 +44,7 @@ export const routes: Routes = [
     },
   },
   {
-    path: ':id',
+    path: 'read/:id',
     loadComponent: () =>
       import('./read/equipment-read.component').then(
         (module) => module.EquipmentReadComponent,
@@ -54,5 +54,10 @@ export const routes: Routes = [
       title: 'Detalle del equipo',
       permission: 'read_equipment',
     },
+  },
+  {
+    path: ':id',
+    redirectTo: 'read/:id',
+    pathMatch: 'full',
   },
 ];
